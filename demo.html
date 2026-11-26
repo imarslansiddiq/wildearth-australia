@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doodle Crew Footer - Demo</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+<body>
+  <div style="flex: 1; padding: 40px; text-align: center; font-family: sans-serif;">
+    <h1 style="font-size: 28px; font-weight: 800; color: #1c1917;">Wild Earth Australia — Doodle Crew Footer Demo</h1>
+    <p style="color: #78716c;">Interactive React Component Showcase</p>
+  </div>
+  <div id="footer-demo" class="w-full"></div>
+
+  <script type="module">
+    import { initDoodleCrewFooter } from './doodle-crew-footer.js';
+    initDoodleCrewFooter('footer-demo', {
+      wordmark: "WILDEARTH",
+      tagline: "Equipping Aussie adventures since 2004 — boots, packs, jackets & wild spirit.",
+      doodles: ["shirt", "jacket", "boot", "backpack", "cap", "sparkle", "star", "flame"],
+      doodleCount: 14
+    });
+  </script>
+</body>
+</html>

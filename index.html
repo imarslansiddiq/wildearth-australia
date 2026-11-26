@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild Earth Australia | Premier Hiking, Camping & Trail Running Gear</title>
+  <meta name="description" content="Buy Hiking, Camping, Running & Adventure Gear Online at Wild Earth Australia. Rebuilt with 3D interactive rail showcase, authentic live catalog, and Queensland superstores." />
+  <link rel="icon" href="https://www.wildearth.com.au/assets/website_logo.png?1768454032" type="image/png" />
+
+  <!-- Tailwind CSS (Local Bundle) -->
+  <script src="lib/tailwind.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#EA580C',
+              'orange-dark': '#C2410C',
+              forest: '#0F291E',
+              pine: '#1E4632',
+              slate: '#0F172A',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Three.js Library (Local Bundle) -->
+  <script src="lib/three.min.js"></script>
+  <script src="lib/GLTFLoader.js"></script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="lib/gsap.min.js"></script>
+  <script src="lib/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis Momentum Smooth Scroll -->
+  <script src="lib/lenis.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css?v=20261123_01" />
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 antialiased selection:bg-orange-500 selection:text-white relative">
+
+
+  <!-- Top Announcement Bar (Refined Charcoal with Australian Trust Badges) -->
+  <div class="relative z-40 bg-slate-900 text-xs font-semibold py-2 sm:py-2.5 px-3 sm:px-4 border-b border-slate-800 overflow-hidden w-full max-w-full">
+    <div class="max-w-7xl mx-auto flex items-center justify-between w-full min-w-0">
+      <div class="overflow-hidden whitespace-nowrap w-full min-w-0 flex-1 relative">
+        <div class="animate-marquee flex items-center text-slate-200">
+          <span class="mx-3 sm:mx-4 text-orange-400 font-bold flex-shrink-0">â˜… WILD EARTH AUSTRALIA</span>
+          <span class="mx-3 sm:mx-4 flex-shrink-0">âš¡ FREE SHIPPING NATIONWIDE ON ORDERS OVER $99</span>
+          <span class="mx-3 sm:mx-4 text-emerald-400 font-bold flex-shrink-0">âœ“ 80-DAY HASSLE-FREE RETURNS</span>
+          <span class="mx-3 sm:mx-4 text-amber-300 flex-shrink-0">ðŸ† GOLD COAST BUSINESS OF THE YEAR</span>
+          <span class="mx-3 sm:mx-4 flex-shrink-0">ðŸ›¡ï¸ AUSTRALIAN PRICE MATCH GUARANTEE</span>
+          <span class="mx-3 sm:mx-4 text-orange-300 flex-shrink-0">â›º BURLEIGH HEADS & BRISBANE SHOWROOMS</span>
+          <span class="mx-3 sm:mx-4 font-mono flex-shrink-0">ðŸ“ž TOLL FREE: 1800 841 847</span>
+          <!-- Seamless Duplicate for Infinite Loop -->
+          <span class="mx-3 sm:mx-4 text-orange-400 font-bold flex-shrink-0">â˜… WILD EARTH AUSTRALIA</span>
+          <span class="mx-3 sm:mx-4 flex-shrink-0">âš¡ FREE SHIPPING NATIONWIDE ON ORDERS OVER $99</span>
+          <span class="mx-3 sm:mx-4 text-emerald-400 font-bold flex-shrink-0">âœ“ 80-DAY HASSLE-FREE RETURNS</span>
+          <span class="mx-3 sm:mx-4 text-amber-300 flex-shrink-0">ðŸ† GOLD COAST BUSINESS OF THE YEAR</span>
+          <span class="mx-3 sm:mx-4 flex-shrink-0">ðŸ›¡ï¸ AUSTRALIAN PRICE MATCH GUARANTEE</span>
+          <span class="mx-3 sm:mx-4 text-orange-300 flex-shrink-0">â›º BURLEIGH HEADS & BRISBANE SHOWROOMS</span>
+          <span class="mx-3 sm:mx-4 font-mono flex-shrink-0">ðŸ“ž TOLL FREE: 1800 841 847</span>
+        </div>
+      </div>
+      <div class="hidden xl:flex items-center gap-4 text-xs text-slate-300 flex-shrink-0">
+        <a href="#stores-section" class="hover:text-orange-400 transition-colors flex items-center gap-1.5 font-medium">
+          <svg class="w-3.5 h-3.5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Queensland Stores & Hours
+        </a>
+        <span class="text-slate-700">|</span>
+        <a href="tel:1800841847" class="hover:text-orange-400 font-bold text-white flex items-center gap-1.5 font-mono">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          1800 841 847
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation (Harmonized Pure White Matching Wild Earth Logo) -->
+  <header class="sticky top-0 z-40 bg-white border-b border-slate-200/90 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-3">
+      <div class="flex items-center justify-between gap-2 sm:gap-6">
+        
+        <!-- Mobile Hamburger & Logo -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Mobile Menu Drawer Toggle -->
+          <button id="mobile-nav-toggle" class="md:hidden w-9 h-9 we-btn-icon" aria-label="Open Navigation Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+
+          <!-- Logo & B-Corp Verification Badge -->
+          <a href="#" class="block flex-shrink-0">
+            <img src="https://www.wildearth.com.au/assets/website_logo.png?1768454032" alt="Wild Earth Australia" class="h-7 sm:h-9 md:h-11 w-auto object-contain" />
+          </a>
+          <div class="hidden lg:flex items-center pl-3 border-l border-slate-200">
+            <img src="https://www.wildearth.com.au/assets/images/b-corp-logo.png" alt="B Corp Certified" class="h-8 md:h-9 w-auto opacity-90 hover:opacity-100 transition-opacity" title="B Corp Certified - Meeting verified social & environmental standards" />
+          </div>
+        </div>
+
+        <!-- Live Instant Search Bar (Desktop) -->
+        <div class="hidden md:block flex-1 max-w-xl relative">
+          <div class="relative">
+            <input type="text" id="search-input" placeholder="Search gear, tents, boots, jackets, brands..." class="w-full bg-slate-100/80 hover:bg-slate-50 focus:bg-white border border-slate-200 focus:border-orange-500 rounded-xl py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 transition-all shadow-inner" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <!-- Live Search Dropdown -->
+          <div id="search-dropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-white border border-slate-200 rounded-xl shadow-2xl z-50 max-h-96 overflow-y-auto divide-y divide-slate-100 text-slate-900"></div>
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+          <!-- Toll-Free Expert Advice Pill (Desktop / Tablet) -->
+          <a href="tel:1800841847" class="hidden xl:inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-orange-600 we-btn we-btn-outline px-3 py-1.5" title="Expert Aussie Advice">
+            <svg class="w-3.5 h-3.5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <span>1800 841 847</span>
+          </a>
+
+          <!-- Member Portal Trigger -->
+          <button onclick="showToast('Wild Earth Member Rewards - Sign in to access club points!')" class="w-9 sm:w-10 h-9 sm:h-10 we-btn-icon" title="My Account">
+            <svg class="w-4 sm:w-5 h-4 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          </button>
+
+          <!-- Adventure Pack Cart Drawer Trigger -->
+          <button class="open-cart-trigger relative px-3 sm:px-4 py-2 sm:py-2.5 we-btn we-btn-primary font-black text-xs tracking-wider">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span class="hidden sm:inline">PACK</span>
+            <span class="cart-count-badge w-5 h-5 rounded-full bg-white text-slate-900 text-[11px] font-black flex items-center justify-center border border-slate-900 shadow-sm">1</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Search Input Row (Full Width on Small Screens) -->
+      <div class="md:hidden mt-2 relative">
+        <input type="text" id="mobile-search-input" placeholder="Search gear, tents, boots, jackets..." class="w-full bg-slate-100/90 focus:bg-white border border-slate-200 focus:border-orange-500 rounded-xl py-2 pl-9 pr-4 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-orange-500/20 shadow-inner transition-all" />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <div id="mobile-search-dropdown" class="hidden absolute top-full left-0 right-0 mt-2 bg-white border border-slate-200 rounded-xl shadow-2xl z-50 max-h-80 overflow-y-auto divide-y divide-slate-100 text-slate-900"></div>
+      </div>
+
+      <!-- Mobile Category Navigation Bar (Clean Non-Sliding Quick-Access Bar + Interactive Hub) -->
+      <div class="md:hidden pt-2 pb-0.5 relative z-30">
+        <div class="flex items-center justify-between gap-1.5 text-[11px] font-bold uppercase tracking-wider">
+          <!-- Interactive Category Hub Trigger Button -->
+          <button type="button" id="mobile-cat-hub-toggle" onclick="toggleMobileCatHub()" class="subnav-cat-pill is-orange flex items-center gap-1 flex-shrink-0 px-2.5 py-1.5" aria-expanded="false" aria-controls="mobile-cat-hub-panel">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h7"/></svg>
+            <span id="mobile-cat-hub-label">All Gear</span>
+            <svg class="w-3 h-3 transition-transform duration-200" id="mobile-cat-hub-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Top Curated Quick Pills (Fits cleanly within mobile viewports with zero sliding) -->
+          <button onclick="filterByCategory('tents')" class="subnav-cat-pill flex-1 text-center py-1.5 px-1.5" title="Tents & Shelters">Tents</button>
+          <button onclick="filterByCategory('backpack')" class="subnav-cat-pill flex-1 text-center py-1.5 px-1.5" title="Bags & Packs">Packs</button>
+          <button onclick="filterByCategory('jacket')" class="subnav-cat-pill flex-1 text-center py-1.5 px-1.5" title="Jackets & Outerwear">Jackets</button>
+          <button onclick="filterByCategory('all')" class="subnav-cat-pill is-red flex-shrink-0 px-2.5 py-1.5" title="Sale & Clearance Gear">Sale</button>
+        </div>
+
+        <!-- Collapsible Mobile Category Hub (Clean 2-Column Grid - Zero Horizontal Sliding) -->
+        <div id="mobile-cat-hub-panel" class="hidden absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl border-2 border-slate-900 shadow-xl p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Explore All Collections</span>
+            <button type="button" onclick="toggleMobileCatHub(false)" class="text-xs font-bold text-slate-400 hover:text-slate-700 p-1" aria-label="Close categories panel">&#10005;</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button onclick="filterByCategory('all'); toggleMobileCatHub(false);" class="flex items-center gap-2.5 p-2 rounded-xl bg-orange-50/70 border border-orange-200/60 hover:bg-orange-100 text-left font-bold text-orange-700 transition-colors">
+              <svg class="w-4 h-4 text-orange-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+              <div>
+                <div class="font-extrabold text-[11px] leading-tight">All Gear</div>
+                <div class="text-[10px] text-orange-600/80 font-semibold">47 Items</div>
+              </div>
+            </button>
+            <button onclick="filterByCategory('tents'); toggleMobileCatHub(false);" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200/70 hover:bg-slate-100 text-left font-bold text-slate-800 transition-colors">
+              <svg class="w-4 h-4 text-slate-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M12 3L3 19h18L12 3z"/></svg>
+              <div>
+                <div class="font-extrabold text-[11px] leading-tight">Tents & Shelters</div>
+                <div class="text-[10px] text-slate-400 font-semibold">180+ Items</div>
+              </div>
+            </button>
+            <button onclick="filterByCategory('backpack'); toggleMobileCatHub(false);" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200/70 hover:bg-slate-100 text-left font-bold text-slate-800 transition-colors">
+              <svg class="w-4 h-4 text-slate-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+              <div>
+                <div class="font-extrabold text-[11px] leading-tight">Bags & Packs</div>
+                <div class="text-[10px] text-slate-400 font-semibold">240+ Items</div>
+              </div>
+            </button>
+            <button onclick="filterByCategory('jacket'); toggleMobileCatHub(false);" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200/70 hover:bg-slate-100 text-left font-bold text-slate-800 transition-colors">
+              <svg class="w-4 h-4 text-slate-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <div>
+                <div class="font-extrabold text-[11px] leading-tight">Outerwear</div>
+                <div class="text-[10px] text-slate-400 font-semibold">320+ Items</div>
+              </div>
+            </button>
+            <button onclick="filterByCategory('boots'); toggleMobileCatHub(false);" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200/70 hover:bg-slate-100 text-left font-bold text-slate-800 transition-colors">
+              <svg class="w-4 h-4 text-slate-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              <div>
+                <div class="font-extrabold text-[11px] leading-tight">Trail Footwear</div>
+                <div class="text-[10px] text-slate-400 font-semibold">190+ Items</div>
+              </div>
+            </button>
+            <button onclick="filterByCategory('sleeping bag'); toggleMobileCatHub(false);" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200/70 hover:bg-slate-100 text-left font-bold text-slate-800 transition-colors">
+              <svg class="w-4 h-4 text-slate-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+              <div>
+                <div class="font-extrabold text-[11px] leading-tight">Sleeping Gear</div>
+                <div class="text-[10px] text-slate-400 font-semibold">150+ Items</div>
+              </div>
+            </button>
+            <button onclick="filterByCategory('headlamp'); toggleMobileCatHub(false);" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200/70 hover:bg-slate-100 text-left font-bold text-slate-800 transition-colors">
+              <svg class="w-4 h-4 text-slate-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+              <div>
+                <div class="font-extrabold text-[11px] leading-tight">Lighting & Tech</div>
+                <div class="text-[10px] text-slate-400 font-semibold">110+ Items</div>
+              </div>
+            </button>
+            <button onclick="filterByCategory('hoodies'); toggleMobileCatHub(false);" class="flex items-center gap-2.5 p-2 rounded-xl bg-orange-50/70 border border-orange-200/80 hover:bg-orange-100 text-left font-bold text-orange-950 transition-colors">
+              <svg class="w-4 h-4 text-orange-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>
+              <div>
+                <div class="font-extrabold text-[11px] leading-tight flex items-center gap-1"><span>Hoodies & Shirts</span><span class="text-[8px] bg-orange-600 text-white px-1 rounded font-mono">3D</span></div>
+                <div class="text-[10px] text-orange-600/90 font-semibold">Try the Look Runway</div>
+              </div>
+            </button>
+            <a href="#stores-section" onclick="toggleMobileCatHub(false)" class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200/70 hover:bg-slate-100 text-left font-bold text-slate-800 transition-colors">
+              <svg class="w-4 h-4 text-slate-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <div>
+                <div class="font-extrabold text-[11px] leading-tight">Stores & Hours</div>
+                <div class="text-[10px] text-slate-400 font-semibold">Burleigh & BNE</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Navigation Links with Wild Earth Mega Menu Navbar -->
+      <div class="hidden md:block nav-scroll-wrapper">
+        <nav class="flex items-center justify-between gap-1.5 lg:gap-3 xl:gap-4 pt-2 mt-1.5 border-t border-slate-100 text-[11px] xl:text-[11.5px] font-bold uppercase tracking-wider text-slate-700 whitespace-nowrap py-1">
+          <a href="#products-section" onclick="filterByCategory('all'); closeMegaMenu();" class="nav-link-item hover:text-orange-600 transition-colors py-1 flex items-center gap-1 text-orange-600 font-extrabold flex-shrink-0">
+            <span class="hidden lg:inline">ðŸ”¥ New Gear</span>
+            <span class="lg:hidden">ðŸ”¥ New</span>
+          </a>
+          
+          <!-- Camp & Hike Mega Trigger -->
+          <button type="button" class="mega-nav-trigger flex-shrink-0" data-mega-trigger="camp" aria-expanded="false" aria-haspopup="true">
+            <span>Camp & Hike</span>
+            <svg class="nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Footwear & Trail Mega Trigger -->
+          <button type="button" class="mega-nav-trigger flex-shrink-0" data-mega-trigger="footwear" aria-expanded="false" aria-haspopup="true">
+            <span class="hidden xl:inline">Trail Footwear</span>
+            <span class="xl:hidden">Footwear</span>
+            <svg class="nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Clothing & Outerwear Mega Trigger -->
+          <button type="button" class="mega-nav-trigger flex-shrink-0" data-mega-trigger="clothing" aria-expanded="false" aria-haspopup="true">
+            <span class="hidden xl:inline">Clothing & Shells</span>
+            <span class="xl:hidden">Clothing</span>
+            <svg class="nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Bags & Packs Mega Trigger -->
+          <button type="button" class="mega-nav-trigger flex-shrink-0" data-mega-trigger="packs" aria-expanded="false" aria-haspopup="true">
+            <span class="hidden lg:inline">Bags & Packs</span>
+            <span class="lg:hidden">Packs</span>
+            <svg class="nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Lighting & Tech Mega Trigger -->
+          <button type="button" class="mega-nav-trigger flex-shrink-0" data-mega-trigger="lighting" aria-expanded="false" aria-haspopup="true">
+            <span class="hidden xl:inline">Lighting & Tech</span>
+            <span class="xl:hidden">Lighting</span>
+            <svg class="nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Climbing & Snow Mega Trigger -->
+          <button type="button" class="mega-nav-trigger flex-shrink-0" data-mega-trigger="climbing" aria-expanded="false" aria-haspopup="true">
+            <span class="hidden xl:inline">Climbing & Snow</span>
+            <span class="xl:hidden">Climb</span>
+            <svg class="nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Brands Mega Trigger -->
+          <button type="button" class="mega-nav-trigger flex-shrink-0" data-mega-trigger="brands" aria-expanded="false" aria-haspopup="true">
+            <span>Brands</span>
+            <svg class="nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Field Guides Mega Trigger -->
+          <button type="button" class="mega-nav-trigger flex-shrink-0" data-mega-trigger="guides" aria-expanded="false" aria-haspopup="true">
+            <span class="hidden lg:inline">Field Guides</span>
+            <span class="lg:hidden">Guides</span>
+            <svg class="nav-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+
+          <!-- Stores Link -->
+          <a href="#stores-section" onclick="closeMegaMenu();" class="nav-link-item hover:text-orange-600 transition-colors py-1 flex-shrink-0">
+            <span class="hidden xl:inline">Stores & Hours</span>
+            <span class="xl:hidden">Stores</span>
+          </a>
+
+          <!-- Clearance Trigger -->
+          <button type="button" class="mega-nav-trigger text-red-600 hover:text-red-700 font-extrabold flex-shrink-0" data-mega-trigger="clearance" aria-expanded="false" aria-haspopup="true">
+            <span>Clearance</span>
+            <svg class="nav-chevron text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- WILD EARTH DESKTOP MEGA MENU DROPDOWN OVERLAY -->
+    <div id="mega-menu-overlay" role="region" aria-label="Department Mega Menus">
+      <div class="max-w-7xl mx-auto px-6 py-8">
+        
+        <!-- 1. CAMP & HIKE PANEL -->
+        <div class="mega-menu-panel" data-mega-panel="camp">
+          <div class="grid grid-cols-5 gap-6">
+            <!-- Col 1: Tents & Shelters -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Tents & Shelters</span><span class="col-tag">180+</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByCategory('tents'); closeMegaMenu();" class="mega-item-link"><span>Hiking & Ultralight Tents</span><span class="badge-pill is-hot">TOP</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('2 Person Tent'); closeMegaMenu();" class="mega-item-link"><span>1 & 2 Person Tents</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Swag'); closeMegaMenu();" class="mega-item-link"><span>Touring Swags & Canvas</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('4 Season Tent'); closeMegaMenu();" class="mega-item-link"><span>4-Season Alpine Tents</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Tarp'); closeMegaMenu();" class="mega-item-link"><span>Tarps, Shelters & Bivys</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Tent Pegs'); closeMegaMenu();" class="mega-item-link"><span>Footprints, Poles & Pegs</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 2: Sleeping Gear -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Sleeping Gear</span><span class="col-tag">150+</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByCategory('sleeping bag'); closeMegaMenu();" class="mega-item-link"><span>Down Sleeping Bags</span><span class="badge-pill is-new">NEW</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Synthetic Sleeping Bag'); closeMegaMenu();" class="mega-item-link"><span>Synthetic Sleeping Bags</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Sleeping Mat'); closeMegaMenu();" class="mega-item-link"><span>Insulated Sleeping Mats</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Self-Inflating Mat'); closeMegaMenu();" class="mega-item-link"><span>Self-Inflating Camp Pads</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Pillow'); closeMegaMenu();" class="mega-item-link"><span>Ultralight Camp Pillows</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Liner'); closeMegaMenu();" class="mega-item-link"><span>Silk & Thermal Liners</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Stretcher'); closeMegaMenu();" class="mega-item-link"><span>Camp Stretchers & Cots</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Camp Kitchen & Cooking -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Camp Kitchen</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Stove'); closeMegaMenu();" class="mega-item-link"><span>Hiking & Jetboil Stoves</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Cookware'); closeMegaMenu();" class="mega-item-link"><span>Camp Cooksets & Pots</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Water Filter'); closeMegaMenu();" class="mega-item-link"><span>Water Filters & Purifiers</span><span class="badge-pill is-hot">ESSENTIAL</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Hydration'); closeMegaMenu();" class="mega-item-link"><span>Hydration Bladders</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Flask'); closeMegaMenu();" class="mega-item-link"><span>Insulated Flasks & Bottles</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Cutlery'); closeMegaMenu();" class="mega-item-link"><span>Camp Cutlery & Bowls</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 4: Camp Living & Tools -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Living & Tools</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Chair'); closeMegaMenu();" class="mega-item-link"><span>Compact Camp Chairs</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Table'); closeMegaMenu();" class="mega-item-link"><span>Folding Camp Tables</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Poles'); closeMegaMenu();" class="mega-item-link"><span>Trekking & Hiking Poles</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Knife'); closeMegaMenu();" class="mega-item-link"><span>Multi-Tools, Knives & Axes</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Dry Sack'); closeMegaMenu();" class="mega-item-link"><span>Dry Sacks & Compression</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Shower'); closeMegaMenu();" class="mega-item-link"><span>Camp Showers & Hygiene</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 5: Featured Promo Card -->
+            <div class="mega-spotlight-card">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-orange-400 font-extrabold bg-orange-950/80 px-2 py-0.5 rounded border border-orange-500/30">ULTRALIGHT EXPEDITION</span>
+                <h5 class="text-base font-black text-white mt-2 leading-tight">Australian Alpine Tents & Shelters</h5>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Engineered for extreme wind, torrential rain and snow across Tassie & Victoria.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-700/60">
+                <button onclick="filterByCategory('tents'); closeMegaMenu();" class="w-full we-btn we-btn-primary py-2 text-xs font-extrabold justify-center text-center">
+                  Shop All Tents & Shelters
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. FOOTWEAR & TRAIL PANEL -->
+        <div class="mega-menu-panel" data-mega-panel="footwear">
+          <div class="grid grid-cols-5 gap-6">
+            <!-- Col 1: Hiking Boots -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Hiking Boots</span><span class="col-tag">190+</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByCategory('boots'); closeMegaMenu();" class="mega-item-link"><span>Men's Hiking Boots</span><span class="badge-pill is-hot">POPULAR</span></a></li>
+                <li><a href="#products-section" onclick="filterByCategory('boots'); closeMegaMenu();" class="mega-item-link"><span>Women's Hiking Boots</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Lightweight Shoes'); closeMegaMenu();" class="mega-item-link"><span>Lightweight Trail Walking Shoes</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Gore-Tex'); closeMegaMenu();" class="mega-item-link"><span>GORE-TEX Waterproof Boots</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Wide Fit'); closeMegaMenu();" class="mega-item-link"><span>Wide Fit & Comfort Boots</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Leather Boots'); closeMegaMenu();" class="mega-item-link"><span>Full-Grain Leather Hiking Boots</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 2: Trail Running -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Trail Running</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Trail Running'); closeMegaMenu();" class="mega-item-link"><span>Men's Trail Running Shoes</span><span class="badge-pill is-new">NEW</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Trail Running'); closeMegaMenu();" class="mega-item-link"><span>Women's Trail Running Shoes</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Max Cushion'); closeMegaMenu();" class="mega-item-link"><span>Max Cushion Ultra Trail Runners</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Grip Shoes'); closeMegaMenu();" class="mega-item-link"><span>Mud, Rock & Technical Grip</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Zero Drop'); closeMegaMenu();" class="mega-item-link"><span>Zero-Drop & Natural Runners</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Road-to-Trail'); closeMegaMenu();" class="mega-item-link"><span>Road-to-Trail Hybrid Shoes</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Specialist Footwear -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Climbing & Alpine</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Climbing Shoes'); closeMegaMenu();" class="mega-item-link"><span>Rock Climbing & Bouldering</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Approach Shoes'); closeMegaMenu();" class="mega-item-link"><span>Technical Approach Shoes</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Mountaineering Boots'); closeMegaMenu();" class="mega-item-link"><span>Mountaineering & Crampon Boots</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Water Shoes'); closeMegaMenu();" class="mega-item-link"><span>River Crossing & Water Shoes</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Sandals'); closeMegaMenu();" class="mega-item-link"><span>Recovery Slides & Camp Sandals</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 4: Socks, Gaiters & Care -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Socks & Foot Care</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Merino Socks'); closeMegaMenu();" class="mega-item-link"><span>Merino Wool Hiking Socks</span><span class="badge-pill is-hot">TOP</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Anti-Blister'); closeMegaMenu();" class="mega-item-link"><span>Anti-Blister Double Layer Socks</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Gaiters'); closeMegaMenu();" class="mega-item-link"><span>Snake & Mud Protection Gaiters</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Insoles'); closeMegaMenu();" class="mega-item-link"><span>Orthotic & Cushioned Insoles</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Proofing'); closeMegaMenu();" class="mega-item-link"><span>Nikwax Boot Clean & Proof</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Laces'); closeMegaMenu();" class="mega-item-link"><span>Reinforced Boot Laces</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 5: Featured Promo Card -->
+            <div class="mega-spotlight-card">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-extrabold bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">BOOT LAB FIT PROMISE</span>
+                <h5 class="text-base font-black text-white mt-2 leading-tight">80-Day Trail Boot Fit Guarantee</h5>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Test your boots indoors on clean surfaces. Hassle-free size swaps & expert fitting advice.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-700/60">
+                <button onclick="filterByCategory('boots'); closeMegaMenu();" class="w-full we-btn we-btn-primary py-2 text-xs font-extrabold justify-center text-center">
+                  Shop All Trail Footwear
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. CLOTHING & OUTERWEAR PANEL -->
+        <div class="mega-menu-panel" data-mega-panel="clothing">
+          <div class="grid grid-cols-5 gap-6">
+            <!-- Col 1: Jackets & Outerwear -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Jackets & Shells</span><span class="col-tag">320+</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByCategory('jacket'); closeMegaMenu();" class="mega-item-link"><span>Waterproof 3L GORE-TEX Shells</span><span class="badge-pill is-hot">TOP</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Packable Rain Jacket'); closeMegaMenu();" class="mega-item-link"><span>Ultralight Packable Rain Shells</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Down Jacket'); closeMegaMenu();" class="mega-item-link"><span>Down Jackets (800+ Fill Power)</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Insulated Jacket'); closeMegaMenu();" class="mega-item-link"><span>Active Synthetic Insulation</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Windbreaker'); closeMegaMenu();" class="mega-item-link"><span>Windbreaker Shells</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Softshell'); closeMegaMenu();" class="mega-item-link"><span>Softshell All-Weather Jackets</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Vest'); closeMegaMenu();" class="mega-item-link"><span>Insulated Hiking Vests</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 2: Tops, Baselayers & Shirts -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Tops & Baselayers</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Merino Baselayer'); closeMegaMenu();" class="mega-item-link"><span>Merino Wool 200/260 Baselayers</span><span class="badge-pill is-new">NEW</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Sun Hoodie'); closeMegaMenu();" class="mega-item-link"><span>Sun Protection Hoodies (UPF 50+)</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Trail Shirt'); closeMegaMenu();" class="mega-item-link"><span>Technical Button-Down Shirts</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Tee'); closeMegaMenu();" class="mega-item-link"><span>Quick-Dry Moisture Wicking Tees</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Fleece'); closeMegaMenu();" class="mega-item-link"><span>Technical Polartec Fleece Sweaters</span></a></li>
+                <li><a href="#products-section" onclick="filterByCategory('hoodies'); closeMegaMenu();" class="mega-item-link"><span>Casual Outdoor Hoodies & Sweats</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Pants, Shorts & Bottoms -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Pants & Shorts</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Hiking Pants'); closeMegaMenu();" class="mega-item-link"><span>Technical Stretch Hiking Pants</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Convertible Pants'); closeMegaMenu();" class="mega-item-link"><span>Zip-Off Convertible Cargo Pants</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Trail Shorts'); closeMegaMenu();" class="mega-item-link"><span>Lightweight Trail Running Shorts</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Rain Pants'); closeMegaMenu();" class="mega-item-link"><span>Waterproof Rain Overpants</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Merino Leggings'); closeMegaMenu();" class="mega-item-link"><span>Thermal Merino Long Johns</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Climbing Pants'); closeMegaMenu();" class="mega-item-link"><span>Bouldering & Climbing Pants</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 4: Accessories & Headwear -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Headwear & Gloves</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Sun Hat'); closeMegaMenu();" class="mega-item-link"><span>Wide-Brim Sun Hats & Desert Caps</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Beanie'); closeMegaMenu();" class="mega-item-link"><span>100% Merino Beanies & Skullcaps</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Gloves'); closeMegaMenu();" class="mega-item-link"><span>Waterproof GORE-TEX Gloves</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Buff'); closeMegaMenu();" class="mega-item-link"><span>UPF Neck Gaiters & Multi-Wraps</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Belt'); closeMegaMenu();" class="mega-item-link"><span>Heavy-Duty Webbing Trail Belts</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 5: Featured 3D Runway Promo Card -->
+            <div class="mega-spotlight-card">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400 font-extrabold bg-amber-950/80 px-2 py-0.5 rounded border border-amber-500/30">INTERACTIVE 3D RUNWAY</span>
+                <h5 class="text-base font-black text-white mt-2 leading-tight">Try the Look: 360Â° Outfits</h5>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Turn through 6 full-body styled figures on our 3D ring. Isolate pieces, pick sizes and complete the bundle.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-700/60">
+                <a href="#try-the-look-runway-container" onclick="closeMegaMenu();" class="w-full we-btn we-btn-primary py-2 text-xs font-extrabold justify-center text-center">
+                  Launch 3D Runway
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. BAGS & PACKS PANEL -->
+        <div class="mega-menu-panel" data-mega-panel="packs">
+          <div class="grid grid-cols-5 gap-6">
+            <!-- Col 1: Multi-Day Packs -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Multi-Day Packs</span><span class="col-tag">240+</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByCategory('backpack'); closeMegaMenu();" class="mega-item-link"><span>Multi-Day Packs (50L - 65L)</span><span class="badge-pill is-hot">TOP</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Expedition Pack'); closeMegaMenu();" class="mega-item-link"><span>Expedition Backpacks (70L+)</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Overnight Pack'); closeMegaMenu();" class="mega-item-link"><span>Weekend Overnight (35L - 50L)</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Ultralight Backpack'); closeMegaMenu();" class="mega-item-link"><span>Ultralight Frameless Backpacks</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Womens Backpack'); closeMegaMenu();" class="mega-item-link"><span>Women's Specific Ergonomic Packs</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 2: Daypacks & Everyday -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Daypacks & Travel</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Daypack'); closeMegaMenu();" class="mega-item-link"><span>Day Hiking Backpacks (20L - 35L)</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Summit Pack'); closeMegaMenu();" class="mega-item-link"><span>Ultralight Summit Packs</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Laptop Pack'); closeMegaMenu();" class="mega-item-link"><span>Commuter & Laptop Packs</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Travel Backpack'); closeMegaMenu();" class="mega-item-link"><span>All-Weather Travel Backpacks</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Duffel'); closeMegaMenu();" class="mega-item-link"><span>Rugged PVC Expedition Duffels</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Pocket Pack'); closeMegaMenu();" class="mega-item-link"><span>Stowaway Pocket Daypacks</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Running & Hydration -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Hydration & Vests</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Running Vest'); closeMegaMenu();" class="mega-item-link"><span>Trail Running Vests (4L - 12L)</span><span class="badge-pill is-new">NEW</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('MTB Pack'); closeMegaMenu();" class="mega-item-link"><span>Mountain Biking Hydration Packs</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Fastpack'); closeMegaMenu();" class="mega-item-link"><span>Fastpacking Alpine Packs</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Waist Pack'); closeMegaMenu();" class="mega-item-link"><span>Lumbar & Hydration Waist Belts</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Soft Flask'); closeMegaMenu();" class="mega-item-link"><span>Soft Flasks & Handheld Bottles</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 4: Pack Accessories -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Pack Accessories</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Rain Cover'); closeMegaMenu();" class="mega-item-link"><span>High-Visibility Pack Rain Covers</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Dry Compression'); closeMegaMenu();" class="mega-item-link"><span>Ultra-Sil Dry Compression Sacks</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Pack Liner'); closeMegaMenu();" class="mega-item-link"><span>Heavy-Duty Pack Liners</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Packing Cubes'); closeMegaMenu();" class="mega-item-link"><span>Travel Packing Cubes</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Bite Valve'); closeMegaMenu();" class="mega-item-link"><span>Hydration Valves & Cleaner Kits</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 5: Featured Promo Card -->
+            <div class="mega-spotlight-card">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-sky-400 font-extrabold bg-sky-950/80 px-2 py-0.5 rounded border border-sky-500/30">OSPREY ALL MIGHTY</span>
+                <h5 class="text-base font-black text-white mt-2 leading-tight">Lifetime Warranty on Every Pack</h5>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Wild Earth is Australia's premier Osprey dealer. Precision torso sizing and custom hip molding.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-700/60">
+                <button onclick="filterByBrand('Osprey'); closeMegaMenu();" class="w-full we-btn we-btn-primary py-2 text-xs font-extrabold justify-center text-center">
+                  Shop Osprey Packs
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. LIGHTING & TECH PANEL -->
+        <div class="mega-menu-panel" data-mega-panel="lighting">
+          <div class="grid grid-cols-5 gap-6">
+            <!-- Col 1: Headlamps -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Headlamps</span><span class="col-tag">110+</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByCategory('headlamp'); closeMegaMenu();" class="mega-item-link"><span>USB-C Rechargeable Headlamps</span><span class="badge-pill is-hot">TOP</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('High Lumen Headlamp'); closeMegaMenu();" class="mega-item-link"><span>1000+ Lumen High-Power Headlamps</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Running Headlamp'); closeMegaMenu();" class="mega-item-link"><span>Featherweight Running Headlamps</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Red Light Headlamp'); closeMegaMenu();" class="mega-item-link"><span>Red Light Night-Vision Headlamps</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Hybrid Headlamp'); closeMegaMenu();" class="mega-item-link"><span>Dual-Fuel Hybrid Headlamps</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 2: Lanterns & Torches -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Lanterns & Torches</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Lantern'); closeMegaMenu();" class="mega-item-link"><span>360Â° LED Camping Lanterns</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Solar Lantern'); closeMegaMenu();" class="mega-item-link"><span>Compact Collapsible Solar Lanterns</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Torch'); closeMegaMenu();" class="mega-item-link"><span>Heavy-Duty Searchlight Torches</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('String Lights'); closeMegaMenu();" class="mega-item-link"><span>Tent Hanging Glow Lights & String Sets</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Solar & Power -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Solar & Power</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Power Bank'); closeMegaMenu();" class="mega-item-link"><span>Rugged Waterproof Power Banks</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Solar Panel'); closeMegaMenu();" class="mega-item-link"><span>Folding Monocrystalline Solar Panels</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Power Station'); closeMegaMenu();" class="mega-item-link"><span>High-Capacity Portable Power Hubs</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Cable'); closeMegaMenu();" class="mega-item-link"><span>Fast-Charging USB-C Braided Cables</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 4: Emergency & Satellite -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Emergency Safety</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('PLB'); closeMegaMenu();" class="mega-item-link"><span>Personal Locator Beacons (PLBs)</span><span class="badge-pill is-hot">LIFESAVER</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('inReach'); closeMegaMenu();" class="mega-item-link"><span>Garmin inReach Satellite Messengers</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('GPS'); closeMegaMenu();" class="mega-item-link"><span>Handheld GPS Topographic Units</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('First Aid'); closeMegaMenu();" class="mega-item-link"><span>Wilderness First Aid Kits</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 5: Featured Promo Card -->
+            <div class="mega-spotlight-card">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-red-400 font-extrabold bg-red-950/80 px-2 py-0.5 rounded border border-red-500/30">REMOTE OUTBACK SOS</span>
+                <h5 class="text-base font-black text-white mt-2 leading-tight">Stay Connected 100% Off-Grid</h5>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">406MHz emergency beacons and 2-way satellite messaging across remote Australia.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-700/60">
+                <button onclick="filterByKeyword('PLB'); closeMegaMenu();" class="w-full we-btn we-btn-primary py-2 text-xs font-extrabold justify-center text-center">
+                  Shop Satellite Safety
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. CLIMBING & SNOW PANEL -->
+        <div class="mega-menu-panel" data-mega-panel="climbing">
+          <div class="grid grid-cols-5 gap-6">
+            <!-- Col 1: Hardware & Ropes -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Hardware & Ropes</span><span class="col-tag">80+</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Harness'); closeMegaMenu();" class="mega-item-link"><span>Sport, Trad & Big-Wall Harnesses</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Carabiner'); closeMegaMenu();" class="mega-item-link"><span>Screwgate & Auto-Locking Carabiners</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Quickdraw'); closeMegaMenu();" class="mega-item-link"><span>Quickdraw Sets & Dogbones</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Belay'); closeMegaMenu();" class="mega-item-link"><span>Belay Devices & Assisted Braking</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Rope'); closeMegaMenu();" class="mega-item-link"><span>Dynamic Single & Half Ropes</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Abseil'); closeMegaMenu();" class="mega-item-link"><span>Static Abseil & Rigging Cord</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 2: Helmets & Protection -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Helmets & Protection</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Climbing Helmet'); closeMegaMenu();" class="mega-item-link"><span>Ultralight EPP Climbing Helmets</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Cams'); closeMegaMenu();" class="mega-item-link"><span>Active Camming Devices (Cams)</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Nuts'); closeMegaMenu();" class="mega-item-link"><span>Passive Nuts, Stoppers & Hexes</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Via Ferrata'); closeMegaMenu();" class="mega-item-link"><span>Via Ferrata Energy Absorbers</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Pulley'); closeMegaMenu();" class="mega-item-link"><span>Haul Pulleys, Ascenders & Jumars</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Bouldering & Training -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Bouldering & Chalk</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Crash Pad'); closeMegaMenu();" class="mega-item-link"><span>High-Impact Crash Pads</span><span class="badge-pill is-new">NEW</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Chalk Bag'); closeMegaMenu();" class="mega-item-link"><span>Chalk Bags & Standing Buckets</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Chalk'); closeMegaMenu();" class="mega-item-link"><span>Pure Friction Magnesium Chalk</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Climbing Tape'); closeMegaMenu();" class="mega-item-link"><span>Boar's Hair Brushes & Tape</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Hangboard'); closeMegaMenu();" class="mega-item-link"><span>Wooden Finger Hangboards</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 4: Snow & Alpine -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Snow & Mountaineering</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByKeyword('Ice Axe'); closeMegaMenu();" class="mega-item-link"><span>Technical Mountaineering Ice Axes</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Crampons'); closeMegaMenu();" class="mega-item-link"><span>10-Point & 12-Point Ice Crampons</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Snowshoes'); closeMegaMenu();" class="mega-item-link"><span>All-Terrain Backcountry Snowshoes</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Avalanche'); closeMegaMenu();" class="mega-item-link"><span>Avalanche Beacons & Shovels</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Goggles'); closeMegaMenu();" class="mega-item-link"><span>Glacier Sunglasses & Snow Goggles</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 5: Featured Promo Card -->
+            <div class="mega-spotlight-card">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-indigo-400 font-extrabold bg-indigo-950/80 px-2 py-0.5 rounded border border-indigo-500/30">CERTIFIED CLIMB LAB</span>
+                <h5 class="text-base font-black text-white mt-2 leading-tight">UIAA & CE Tested Rigging</h5>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Black Diamond, Petzl, DMM & Edelrid engineered for Arapiles, Blue Mountains & NZ Alps.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-700/60">
+                <button onclick="filterByKeyword('Climbing'); closeMegaMenu();" class="w-full we-btn we-btn-primary py-2 text-xs font-extrabold justify-center text-center">
+                  Shop Climbing Hardware
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. BRANDS PANEL -->
+        <div class="mega-menu-panel" data-mega-panel="brands">
+          <div class="grid grid-cols-5 gap-6">
+            <!-- Col 1: Alpine Pioneers -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Alpine Pioneers</span></h4>
+              <ul class="space-y-1">
+                <li><button type="button" onclick="filterByBrand('Arc\'teryx'); closeMegaMenu();" class="mega-item-link"><span>Arc'teryx</span><span class="badge-pill is-hot">TOP</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Patagonia'); closeMegaMenu();" class="mega-item-link"><span>Patagonia</span></button></li>
+                <li><button type="button" onclick="filterByBrand('The North Face'); closeMegaMenu();" class="mega-item-link"><span>The North Face</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Mont'); closeMegaMenu();" class="mega-item-link"><span>Mont Adventure (AU)</span><span class="badge-pill is-new">AUSSIE</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Black Diamond'); closeMegaMenu();" class="mega-item-link"><span>Black Diamond</span></button></li>
+                <li><button type="button" onclick="filterByBrand('MSR'); closeMegaMenu();" class="mega-item-link"><span>MSR (Mountain Safety)</span></button></li>
+              </ul>
+            </div>
+
+            <!-- Col 2: Packs & Camp Gear -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Packs & Shelters</span></h4>
+              <ul class="space-y-1">
+                <li><button type="button" onclick="filterByBrand('Osprey'); closeMegaMenu();" class="mega-item-link"><span>Osprey Packs</span><span class="badge-pill is-hot">TOP</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Sea to Summit'); closeMegaMenu();" class="mega-item-link"><span>Sea to Summit (AU)</span><span class="badge-pill is-new">AUSSIE</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Nemo'); closeMegaMenu();" class="mega-item-link"><span>Nemo Equipment</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Big Agnes'); closeMegaMenu();" class="mega-item-link"><span>Big Agnes</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Deuter'); closeMegaMenu();" class="mega-item-link"><span>Deuter</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Petzl'); closeMegaMenu();" class="mega-item-link"><span>Petzl</span></button></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Footwear Specialists -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Trail Footwear</span></h4>
+              <ul class="space-y-1">
+                <li><button type="button" onclick="filterByBrand('Salomon'); closeMegaMenu();" class="mega-item-link"><span>Salomon</span></button></li>
+                <li><button type="button" onclick="filterByBrand('La Sportiva'); closeMegaMenu();" class="mega-item-link"><span>La Sportiva</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Scarpa'); closeMegaMenu();" class="mega-item-link"><span>Scarpa</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Hoka'); closeMegaMenu();" class="mega-item-link"><span>Hoka One One</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Altra'); closeMegaMenu();" class="mega-item-link"><span>Altra Running</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Inov-8'); closeMegaMenu();" class="mega-item-link"><span>Inov-8</span></button></li>
+              </ul>
+            </div>
+
+            <!-- Col 4: Lighting, Tech & Comfort -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Tech & Merino</span></h4>
+              <ul class="space-y-1">
+                <li><button type="button" onclick="filterByBrand('Ledlenser'); closeMegaMenu();" class="mega-item-link"><span>Ledlenser</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Jetboil'); closeMegaMenu();" class="mega-item-link"><span>Jetboil</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Garmin'); closeMegaMenu();" class="mega-item-link"><span>Garmin Satellite</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Darn Tough'); closeMegaMenu();" class="mega-item-link"><span>Darn Tough Vermont</span></button></li>
+                <li><button type="button" onclick="filterByBrand('Icebreaker'); closeMegaMenu();" class="mega-item-link"><span>Icebreaker Merino</span></button></li>
+                <li><button type="button" onclick="filterByBrand('CamelBak'); closeMegaMenu();" class="mega-item-link"><span>CamelBak</span></button></li>
+              </ul>
+            </div>
+
+            <!-- Col 5: Featured Promo Card -->
+            <div class="mega-spotlight-card">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-orange-400 font-extrabold bg-orange-950/80 px-2 py-0.5 rounded border border-orange-500/30">130+ TRUSTED BRANDS</span>
+                <h5 class="text-base font-black text-white mt-2 leading-tight">100% Genuine Authorized Stock</h5>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Full Australian warranties, direct manufacturer support and local Gold Coast & Brisbane service.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-700/60">
+                <a href="#brands-section" onclick="closeMegaMenu();" class="w-full we-btn we-btn-primary py-2 text-xs font-extrabold justify-center text-center">
+                  Explore Brand Directory
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. FIELD GUIDES & ADVICE PANEL -->
+        <div class="mega-menu-panel" data-mega-panel="guides">
+          <div class="grid grid-cols-5 gap-6">
+            <!-- Col 1: Aussie Trail Guides -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Epic Trail Guides</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Overland Track 6-Day Checklist</span><span class="badge-pill is-hot">TOP</span></a></li>
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Larapinta Trail Ultralight Packing</span></a></li>
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Thorsborne Trail Island Preparation</span></a></li>
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Three Capes Track Winter Guide</span></a></li>
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Bibbulmun Track Planning Essentials</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 2: Gear Selection Guides -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Gear Selection</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>How to Break In Hiking Boots</span></a></li>
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Down vs Synthetic Sleeping Bags</span></a></li>
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Choosing a Tent for Harsh Tassie Winds</span></a></li>
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Ultralight Pack Weight Philosophy</span></a></li>
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Rain Jacket Breathability Demystified</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Bushcraft & Safety -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Safety & Skills</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Backcountry Water Purification 101</span></a></li>
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Australian Snake Bite First Aid</span><span class="badge-pill is-hot">MUST READ</span></a></li>
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Alpine Freezing Layering Systems</span></a></li>
+                <li><a href="#articles-section" onclick="closeMegaMenu();" class="mega-item-link"><span>7 Leave No Trace Principles</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 4: Community & Advice -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading"><span>Clinics & Support</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#stores-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Free In-Store Pack Fitting Clinic</span></a></li>
+                <li><a href="#stores-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Trail Running Gait & Shoe Analysis</span></a></li>
+                <li><a href="#stores-section" onclick="closeMegaMenu();" class="mega-item-link"><span>Burleigh & Brisbane Trail Talks</span></a></li>
+                <li><a href="tel:1800841847" class="mega-item-link"><span>Phone an Aussie Trail Expert</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 5: Featured Promo Card -->
+            <div class="mega-spotlight-card">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-extrabold bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">EXPERT AUSSIE ADVICE</span>
+                <h5 class="text-base font-black text-white mt-2 leading-tight">Need Trail Recommendations?</h5>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Speak directly with our active trail team. Real Aussie hikers, climbers and ultralight guides.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-700/60">
+                <a href="tel:1800841847" class="w-full we-btn we-btn-primary py-2 text-xs font-extrabold justify-center text-center">
+                  Call 1800 841 847
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. CLEARANCE & DEALS PANEL -->
+        <div class="mega-menu-panel" data-mega-panel="clearance">
+          <div class="grid grid-cols-5 gap-6">
+            <!-- Col 1: Footwear Clearance -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading text-red-600"><span>Footwear Clearance</span><span class="col-tag bg-red-100 text-red-700">-40%</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByCategory('boots'); closeMegaMenu();" class="mega-item-link"><span>Past Season Hiking Boots</span><span class="badge-pill is-hot">DEAL</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Trail Running'); closeMegaMenu();" class="mega-item-link"><span>Trail Running Shoes Clearance</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Sandals'); closeMegaMenu();" class="mega-item-link"><span>Sandals & Water Shoes Markdowns</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Socks'); closeMegaMenu();" class="mega-item-link"><span>Trail Socks Multi-Packs</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 2: Tents & Camping -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading text-red-600"><span>Camp & Hike Deals</span><span class="col-tag bg-red-100 text-red-700">-30%</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByCategory('tents'); closeMegaMenu();" class="mega-item-link"><span>Discontinued Tents & Swags</span></a></li>
+                <li><a href="#products-section" onclick="filterByCategory('sleeping bag'); closeMegaMenu();" class="mega-item-link"><span>Sleeping Bags & Mats Sale</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Stove'); closeMegaMenu();" class="mega-item-link"><span>Camp Stove & Pot Bundles</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Chair'); closeMegaMenu();" class="mega-item-link"><span>Camp Chairs & Furniture Outlet</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 3: Apparel Markdown -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading text-red-600"><span>Apparel Clearance</span><span class="col-tag bg-red-100 text-red-700">-50%</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByCategory('jacket'); closeMegaMenu();" class="mega-item-link"><span>Rain Jackets & Outerwear</span><span class="badge-pill is-hot">SAVE</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Down'); closeMegaMenu();" class="mega-item-link"><span>Down Jackets Under $250</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Hiking Pants'); closeMegaMenu();" class="mega-item-link"><span>Hiking Pants & Shorts Clearance</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Fleece'); closeMegaMenu();" class="mega-item-link"><span>Technical Fleece Sweaters</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 4: Packs & Tech -->
+            <div class="space-y-2">
+              <h4 class="mega-col-heading text-red-600"><span>Packs & Tech Deals</span><span class="col-tag bg-red-100 text-red-700">-35%</span></h4>
+              <ul class="space-y-1">
+                <li><a href="#products-section" onclick="filterByCategory('backpack'); closeMegaMenu();" class="mega-item-link"><span>Discontinued Osprey & Mont Packs</span></a></li>
+                <li><a href="#products-section" onclick="filterByCategory('headlamp'); closeMegaMenu();" class="mega-item-link"><span>Last Chance Headlamps & Torches</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Dry Sack'); closeMegaMenu();" class="mega-item-link"><span>Dry Sacks & Compression Specials</span></a></li>
+                <li><a href="#products-section" onclick="filterByKeyword('Solar'); closeMegaMenu();" class="mega-item-link"><span>Solar Panels & Power Banks Sale</span></a></li>
+              </ul>
+            </div>
+
+            <!-- Col 5: Featured Promo Card -->
+            <div class="mega-spotlight-card bg-gradient-to-br from-red-950 via-slate-900 to-black border-red-900/50">
+              <div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-red-400 font-extrabold bg-red-950 px-2 py-0.5 rounded border border-red-500/30">FACTORY CLEARANCE OUTLET</span>
+                <h5 class="text-base font-black text-white mt-2 leading-tight">Up to 60% Off Certified Gear</h5>
+                <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">Strictly limited quantities of end-of-line models and discontinued colorways.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-700/60">
+                <button onclick="filterByCategory('all'); closeMegaMenu();" class="w-full we-btn we-btn-primary bg-red-600 hover:bg-red-700 border-red-600 py-2 text-xs font-extrabold justify-center text-center">
+                  Shop All Clearance Gear
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Mega Menu Bottom Reassurance Bar -->
+      <div class="bg-slate-50 border-t border-slate-200/80 px-6 py-2.5">
+        <div class="max-w-7xl mx-auto flex items-center justify-between text-xs text-slate-600 font-semibold">
+          <div class="flex items-center gap-6">
+            <span class="flex items-center gap-1.5 text-slate-800">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span><strong>Free AU Delivery</strong> over $99</span>
+            </span>
+            <span class="flex items-center gap-1.5 text-slate-800">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              <span><strong>80-Day Returns</strong> & Size Swaps</span>
+            </span>
+            <span class="flex items-center gap-1.5 text-slate-800">
+              <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <span><strong>100% Genuine</strong> Aussie Warranty</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-slate-400">Questions?</span>
+            <a href="tel:1800841847" class="text-orange-600 hover:text-orange-700 font-bold flex items-center gap-1">
+              <span>Toll Free: 1800 841 847</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mega Menu Subtle Backdrop Overlay -->
+  <div id="mega-menu-backdrop"></div>
+
+  <!-- INTERACTIVE CLOTHING RAIL HERO SECTION (Apple / Arc'teryx Style Showcase) -->
+  <section id="clothing-rail-hero" class="relative z-20 w-full overflow-hidden bg-gradient-to-b from-white via-slate-50/70 to-slate-100/50 border-b border-slate-200/80 py-12 sm:py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      
+      <!-- Section Header -->
+      <div class="relative z-10 flex flex-col items-center text-center max-w-3xl mx-auto space-y-3 mb-8 sm:mb-10">
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          Engineered for Extreme Australian Wilderness
+        </h1>
+        <p class="text-slate-600 text-xs sm:text-sm md:text-base leading-relaxed max-w-2xl">
+          Hover or slide across the studio rail to inspect GORE-TEX membranes, DWR weather sealing, and technical alpine cuts from Arc'teryx, Patagonia, and Mont.
+        </p>
+      </div>
+
+      <!-- The Rail Stage (Spacious Architectural Studio Presentation) -->
+      <div id="rail-stage-container" class="relative w-full h-[270px] sm:h-[320px] md:h-[350px] overflow-hidden rounded-2xl sm:rounded-3xl bg-white/90 border border-slate-200/80 shadow-lg shadow-slate-200/50">
+        <!-- Rendered dynamically by app.js with transparent cutout garments -->
+      </div>
+
+      <!-- Rail Caption & Balanced CTAs (No Pricing, No Extra Bars) -->
+      <div class="flex flex-col items-center gap-4 text-center mt-6 sm:mt-8 max-w-2xl mx-auto">
+        <div id="rail-active-caption" class="min-h-[3rem]">
+          <h3 id="rail-caption-title" class="text-base sm:text-lg md:text-xl font-bold text-slate-900">Patagonia Granite Crest 3L Rain Jacket</h3>
+          <p id="rail-caption-desc" class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">Built with NetPlus 100% postconsumer recycled nylon made from recycled fishing nets. 3-layer H2No shell for torrential downpours.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-1 w-full max-w-sm sm:max-w-none mx-auto">
+          <a href="#products-section" onclick="filterByCategory('jacket')" class="we-btn we-btn-primary w-full sm:w-auto px-5 sm:px-7 py-3 text-xs sm:text-sm font-extrabold tracking-wider justify-center text-center">
+            <span>Explore All Technical Shells</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+          <button onclick="document.getElementById('stores-section').scrollIntoView({behavior: 'smooth'})" class="we-btn we-btn-outline w-full sm:w-auto px-5 sm:px-6 py-3 text-xs sm:text-sm font-extrabold tracking-wider justify-center text-center">
+            In-Store Fittings at Burleigh & Brisbane
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OFFICIAL BLACK FRIDAY DEALS SHOWCASE SECTION (Wild Earth Campaign Synchronization) -->
+  <section id="black-friday-section" class="relative z-20 w-full bg-[#0B1120] text-white border-b border-slate-800 py-12 sm:py-16 md:py-20 overflow-hidden">
+    <!-- Ambient Radial Glow Accents -->
+    <div class="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-orange-600/15 via-yellow-500/10 to-transparent blur-3xl rounded-full"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-[500px] h-[300px] bg-gradient-to-t from-orange-500/10 to-transparent blur-3xl rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+
+      <!-- Header & Main Billboard Banner -->
+      <div class="flex flex-col items-center text-center space-y-3 mb-8 sm:mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-400 text-xs font-black uppercase tracking-wider shadow-sm shadow-yellow-950/40">
+          <span class="inline-block w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
+          <span>Australia's Biggest Outdoor Adventure Event &bull; Official Black Friday</span>
+        </div>
+
+        <!-- Main Headline Billboard Graphic -->
+        <div class="w-full max-w-4xl mx-auto rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl shadow-black/80 bg-slate-900 group">
+          <a href="#products-section" onclick="filterByCategory('all')" class="block relative overflow-hidden" title="Explore Wild Earth Black Friday Sale">
+            <img 
+              src="assets/marketing/bf-hero-main.webp" 
+              alt="Wild Earth Black Friday Sale" 
+              class="w-full h-auto object-cover transform group-hover:scale-[1.01] transition-transform duration-500" 
+              loading="eager"
+            />
+          </a>
+        </div>
+
+        <!-- Live Countdown Timer & Reassurance Trust Badges -->
+        <div class="pt-6 sm:pt-8 w-full max-w-3xl mx-auto flex flex-col items-center gap-4">
+          <div class="text-xs uppercase tracking-widest text-slate-400 font-bold flex items-center gap-2">
+            <svg class="w-4 h-4 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Black Friday Limited-Time Deals End In:</span>
+          </div>
+
+          <!-- 4-Box Digital Countdown Counter -->
+          <div id="bf-countdown-timer" class="grid grid-cols-4 gap-2.5 sm:gap-4 w-full max-w-md text-center">
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 shadow-inner">
+              <span id="bf-days" class="block text-2xl sm:text-4xl font-black text-white font-mono leading-none">03</span>
+              <span class="block text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-1 font-bold">Days</span>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 shadow-inner">
+              <span id="bf-hours" class="block text-2xl sm:text-4xl font-black text-white font-mono leading-none">18</span>
+              <span class="block text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-1 font-bold">Hours</span>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 shadow-inner">
+              <span id="bf-mins" class="block text-2xl sm:text-4xl font-black text-white font-mono leading-none">42</span>
+              <span class="block text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-1 font-bold">Mins</span>
+            </div>
+            <div class="bg-slate-900/90 border border-slate-800 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 shadow-inner">
+              <span id="bf-secs" class="block text-2xl sm:text-4xl font-black text-yellow-400 font-mono leading-none">59</span>
+              <span class="block text-[10px] sm:text-xs uppercase tracking-wider text-slate-400 mt-1 font-bold">Secs</span>
+            </div>
+          </div>
+
+          <!-- Trust Mini Badges -->
+          <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-300 font-medium pt-2">
+            <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> <strong>Up to 40% OFF</strong> Top Outdoor Brands</span>
+            <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> <strong>Free AU Delivery</strong> Over $99</span>
+            <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> <strong>80-Day Returns</strong> (Including Sale Items)</span>
+            <span class="flex items-center gap-1.5"><span class="text-emerald-400">&#10003;</span> <strong>100% Genuine</strong> Australian Warranty</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Black Friday Deals Marketing Campaigns Grid (Direct from Wild Earth) -->
+      <div class="space-y-6 sm:space-y-8">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-800 pb-4">
+          <div>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-white tracking-tight flex items-center gap-2.5">
+              <span>Featured Brand Deals</span>
+              <span class="text-xs font-black uppercase tracking-wider bg-orange-600 text-white px-2.5 py-1 rounded-md">LIVE DEALS</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+              Official Australian warehouse discounts directly from Wild Earth. Tap any brand tile to view available inventory.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="filterByCategory('all')" class="text-xs font-bold text-yellow-400 hover:text-yellow-300 flex items-center gap-1 transition-colors">
+              <span>View All Sale Items &rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Row 1: 3 Brand Cards (Arc'teryx, Osprey, Sea to Summit) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          
+          <!-- 1. Arc'teryx -->
+          <div class="bf-campaign-card group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 flex flex-col shadow-lg shadow-black/40">
+            <a href="#products-section" onclick="filterByBrand('Arc\'teryx')" class="block relative w-full bf-aspect-tile overflow-hidden bg-black" title="Shop Arc'teryx Black Friday Deals">
+              <img 
+                src="assets/marketing/bf-arcteryx.webp" 
+                alt="Arc'teryx 20-30% OFF Selected Items" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                loading="lazy"
+              />
+            </a>
+            <div class="p-4 sm:p-5 flex flex-col flex-1 justify-between bg-slate-900/95 border-t border-slate-800/80">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-1 font-semibold">
+                  <span>Alpine Outerwear & Apparel</span>
+                  <span class="text-yellow-400 font-bold">20-30% OFF</span>
+                </div>
+                <h3 class="text-base font-bold text-white group-hover:text-yellow-400 transition-colors">Arc'teryx Black Friday</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">GORE-TEX Pro shells, technical fleeces & insulation layers built for alpine summits.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800">
+                <button onclick="filterByBrand('Arc\'teryx')" class="w-full we-btn we-btn-primary bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black py-2.5 text-xs uppercase tracking-wider justify-center text-center shadow-md">
+                  <span>Shop Arc'teryx Deals</span>
+                  <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Osprey -->
+          <div class="bf-campaign-card group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 flex flex-col shadow-lg shadow-black/40">
+            <a href="#products-section" onclick="filterByBrand('Osprey')" class="block relative w-full bf-aspect-tile overflow-hidden bg-black" title="Shop Osprey Black Friday Deals">
+              <img 
+                src="assets/marketing/bf-osprey.webp" 
+                alt="Osprey 20-30% OFF Everything" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                loading="lazy"
+              />
+            </a>
+            <div class="p-4 sm:p-5 flex flex-col flex-1 justify-between bg-slate-900/95 border-t border-slate-800/80">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-1 font-semibold">
+                  <span>Packs, Rucksacks & Travel</span>
+                  <span class="text-yellow-400 font-bold">20-30% OFF</span>
+                </div>
+                <h3 class="text-base font-bold text-white group-hover:text-yellow-400 transition-colors">Osprey Black Friday</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Anti-Gravity harness trekking packs, ultralight daypacks, and travel luggage.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800">
+                <button onclick="filterByBrand('Osprey')" class="w-full we-btn we-btn-primary bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black py-2.5 text-xs uppercase tracking-wider justify-center text-center shadow-md">
+                  <span>Shop Osprey Deals</span>
+                  <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Sea to Summit -->
+          <div class="bf-campaign-card group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 flex flex-col shadow-lg shadow-black/40">
+            <a href="#products-section" onclick="filterByBrand('Sea to Summit')" class="block relative w-full bf-aspect-tile overflow-hidden bg-black" title="Shop Sea to Summit Black Friday Deals">
+              <img 
+                src="assets/marketing/bf-s2s.webp" 
+                alt="Sea to Summit 25% OFF Everything" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                loading="lazy"
+              />
+            </a>
+            <div class="p-4 sm:p-5 flex flex-col flex-1 justify-between bg-slate-900/95 border-t border-slate-800/80">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-1 font-semibold">
+                  <span>Aussie Ultralight Camping</span>
+                  <span class="text-yellow-400 font-bold">25% OFF</span>
+                </div>
+                <h3 class="text-base font-bold text-white group-hover:text-yellow-400 transition-colors">Sea to Summit Black Friday</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Spark sleeping bags, Ether Light mats, ultralight dry sacks & camp cookware.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800">
+                <button onclick="filterByBrand('Sea to Summit')" class="w-full we-btn we-btn-primary bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black py-2.5 text-xs uppercase tracking-wider justify-center text-center shadow-md">
+                  <span>Shop Sea to Summit</span>
+                  <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Feature Banner: Mont Adventure Equipment (Full Width Australian Alpine Showcase) -->
+        <div class="bf-campaign-card group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 shadow-xl shadow-black/50">
+          <a href="#products-section" onclick="filterByBrand('Mont Adventure Equipment')" class="block relative w-full overflow-hidden bg-black" title="Shop Mont Adventure Equipment Black Friday Deals">
+            <img 
+              src="assets/marketing/bf-mont.webp" 
+              alt="Mont Adventure Equipment 20% OFF Everything" 
+              class="w-full h-auto object-cover group-hover:scale-[1.01] transition-transform duration-500" 
+              loading="lazy"
+            />
+          </a>
+          <div class="p-4 sm:p-6 bg-slate-900/95 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-bold text-yellow-400 uppercase tracking-wider mb-1">
+                <span>&#9733; Australian Heritage Alpine Brand</span>
+                <span class="text-slate-600">&bull;</span>
+                <span class="bg-yellow-400/10 text-yellow-400 px-2 py-0.5 rounded border border-yellow-400/20">20% OFF EVERYTHING</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-yellow-400 transition-colors">Mont Moondance Tents, Hydronaute Shells & Down Sleeping Bags</h3>
+              <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl leading-relaxed">
+                Designed and rigorously tested in the Australian Alps for over 40 years. Uncompromising stormproof shelters and technical mountaineering apparel.
+              </p>
+            </div>
+            <div class="flex-shrink-0">
+              <button onclick="filterByBrand('Mont Adventure Equipment')" class="we-btn we-btn-primary bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black px-6 py-3 text-xs sm:text-sm uppercase tracking-wider justify-center text-center shadow-lg w-full sm:w-auto">
+                <span>Shop Mont Collection</span>
+                <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid Row 2: 3 Brand Cards (Hoka, Cotopaxi, Merrell) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          
+          <!-- 4. Hoka -->
+          <div class="bf-campaign-card group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 flex flex-col shadow-lg shadow-black/40">
+            <a href="#products-section" onclick="filterByBrand('Hoka')" class="block relative w-full bf-aspect-tile overflow-hidden bg-black" title="Shop Hoka Black Friday Deals">
+              <img 
+                src="assets/marketing/bf-hoka.webp" 
+                alt="Hoka 20-40% OFF Everything" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                loading="lazy"
+              />
+            </a>
+            <div class="p-4 sm:p-5 flex flex-col flex-1 justify-between bg-slate-900/95 border-t border-slate-800/80">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-1 font-semibold">
+                  <span>Max-Cushion Trail & Road</span>
+                  <span class="text-yellow-400 font-bold">20-40% OFF</span>
+                </div>
+                <h3 class="text-base font-bold text-white group-hover:text-yellow-400 transition-colors">Hoka Black Friday</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Speedgoat trail runners, Clifton road runners, and Kaha waterproof hiking boots.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800">
+                <button onclick="filterByBrand('Hoka')" class="w-full we-btn we-btn-primary bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black py-2.5 text-xs uppercase tracking-wider justify-center text-center shadow-md">
+                  <span>Shop Hoka Deals</span>
+                  <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Cotopaxi -->
+          <div class="bf-campaign-card group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 flex flex-col shadow-lg shadow-black/40">
+            <a href="#products-section" onclick="filterByBrand('Cotopaxi')" class="block relative w-full bf-aspect-tile overflow-hidden bg-black" title="Shop Cotopaxi Black Friday Deals">
+              <img 
+                src="assets/marketing/bf-cotopaxi.webp" 
+                alt="Cotopaxi 20% OFF Everything" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                loading="lazy"
+              />
+            </a>
+            <div class="p-4 sm:p-5 flex flex-col flex-1 justify-between bg-slate-900/95 border-t border-slate-800/80">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-1 font-semibold">
+                  <span>Gear for Good & One-of-a-Kind</span>
+                  <span class="text-yellow-400 font-bold">20% OFF</span>
+                </div>
+                <h3 class="text-base font-bold text-white group-hover:text-yellow-400 transition-colors">Cotopaxi Black Friday</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Allpa travel packs, Fuego down jackets, and Del DÃ­a repurposed gear.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800">
+                <button onclick="filterByBrand('Cotopaxi')" class="w-full we-btn we-btn-primary bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black py-2.5 text-xs uppercase tracking-wider justify-center text-center shadow-md">
+                  <span>Shop Cotopaxi Deals</span>
+                  <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Merrell -->
+          <div class="bf-campaign-card group relative rounded-2xl overflow-hidden bg-slate-900 border border-slate-800 flex flex-col shadow-lg shadow-black/40">
+            <a href="#products-section" onclick="filterByBrand('Merrell')" class="block relative w-full bf-aspect-tile overflow-hidden bg-black" title="Shop Merrell Black Friday Deals">
+              <img 
+                src="assets/marketing/bf-merrell.webp" 
+                alt="Merrell 20-30% OFF Everything" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                loading="lazy"
+              />
+            </a>
+            <div class="p-4 sm:p-5 flex flex-col flex-1 justify-between bg-slate-900/95 border-t border-slate-800/80">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-1 font-semibold">
+                  <span>Trail Footwear & Hiking Shoes</span>
+                  <span class="text-yellow-400 font-bold">20-30% OFF</span>
+                </div>
+                <h3 class="text-base font-bold text-white group-hover:text-yellow-400 transition-colors">Merrell Black Friday</h3>
+                <p class="text-xs text-slate-400 mt-1 leading-relaxed">Moab 3 waterproof hiking boots, Antora trail runners, and Hydro Mocs.</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-800">
+                <button onclick="filterByBrand('Merrell')" class="w-full we-btn we-btn-primary bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black py-2.5 text-xs uppercase tracking-wider justify-center text-center shadow-md">
+                  <span>Shop Merrell Deals</span>
+                  <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WILD EARTH APPAREL ORBIT CAROUSEL SECTION -->
+  <section id="apparel-orbit-section" class="relative z-20 w-full overflow-hidden bg-gradient-to-b from-slate-50/70 to-white border-b border-slate-200/80 py-12 sm:py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-8 sm:mb-10 text-center space-y-3">
+      <h2 class="text-2xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+        Radial Gear Orbit & Fabric Analysis
+      </h2>
+      <p class="text-slate-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+        Swing through top-tier Australian alpine outerwear on a dynamic orbital rail. Toggle between technical lab specifications and sustainable fabric composites.
+      </p>
+    </div>
+
+    <!-- Orbit Carousel Container -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div id="apparel-orbit-mount" class="relative w-full rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-slate-200/50 overflow-hidden">
+        <!-- Rendered dynamically by initApparelOrbitCarousel() in app.js -->
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- VALUE PROPOSITIONS & GUARANTEES (Crisp Trust Band) -->
+  <section class="relative z-20 py-8 sm:py-10 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+        
+        <div class="flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50/80 border border-slate-200/60 hover:border-slate-300 transition-colors">
+          <img src="assets/trust/free-shipping.webp" alt="Free Shipping" class="w-8 h-8 sm:w-11 sm:h-11 object-contain flex-shrink-0" />
+          <div class="min-w-0">
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Free AU Shipping</h4>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate sm:whitespace-normal">Orders over $99 nationwide</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50/80 border border-slate-200/60 hover:border-slate-300 transition-colors">
+          <img src="assets/trust/80-day-returns.webp" alt="80 Day Returns" class="w-8 h-8 sm:w-11 sm:h-11 object-contain flex-shrink-0" />
+          <div class="min-w-0">
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">80-Day Returns</h4>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate sm:whitespace-normal">Sale gear & change of mind</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50/80 border border-slate-200/60 hover:border-slate-300 transition-colors">
+          <img src="assets/trust/click-and-collect.webp" alt="Click and Collect" class="w-8 h-8 sm:w-11 sm:h-11 object-contain flex-shrink-0" />
+          <div class="min-w-0">
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Click & Collect 2hr</h4>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate sm:whitespace-normal">Burleigh & Brisbane stores</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-4 p-3 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-50/80 border border-slate-200/60 hover:border-slate-300 transition-colors">
+          <img src="assets/trust/order-tracking.webp" alt="Order Tracking" class="w-8 h-8 sm:w-11 sm:h-11 object-contain flex-shrink-0" />
+          <div class="min-w-0">
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">Fast AU Dispatch</h4>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5 truncate sm:whitespace-normal">Live tracking from Queensland</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- CATEGORIES GRID -->
+  <section class="relative z-20 py-20 lg:py-24 px-4 sm:px-6 bg-slate-50/60 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto space-y-10">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Shop By Adventure Category</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Explore specialized Australian bushwalking, mountaineering, trail running, and lightweight camping collections.
+        </p>
+      </div>
+
+      <div id="categories-grid" class="mobile-slider-track grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-6">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Mobile Categories Slider Navigation (Hidden on Desktop) -->
+      <div id="categories-slider-nav" class="mobile-slider-nav md:hidden">
+        <button type="button" id="categories-slider-prev" class="w-9 h-9 we-btn-icon" aria-label="Previous Category">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="flex items-center gap-2">
+          <span id="categories-slider-counter" class="mobile-slider-counter">1 / 8</span>
+          <span class="text-[10px] text-slate-500 font-extrabold uppercase tracking-wider">Swipe to Browse</span>
+        </div>
+        <button type="button" id="categories-slider-next" class="w-9 h-9 we-btn-icon" aria-label="Next Category">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- FEATURED PRODUCTS & FILTERABLE CATALOG -->
+  <section id="products-section" class="relative z-20 py-20 lg:py-24 px-4 sm:px-6 bg-white border-b border-slate-200/80 scroll-mt-20">
+    <div class="max-w-7xl mx-auto space-y-10">
+      
+      <!-- Catalog Header & Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200/80 pb-8">
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Featured Expedition Equipment</h2>
+          <p class="text-sm text-slate-600 max-w-xl">
+            Live catalog synchronized directly with Wild Earth's Queensland warehouse, complete with exact AUD prices and authentic specifications.
+          </p>
+        </div>
+
+        <!-- Sort and Count -->
+        <div class="flex flex-wrap items-center gap-3">
+          <span id="products-count" class="text-xs font-mono font-medium text-slate-600 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
+            Loading Gear...
+          </span>
+          <select onchange="sortProducts(this.value)" class="bg-slate-100 hover:bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500/20 cursor-pointer">
+            <option value="featured">Sort: Featured Gear</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Modern Mobile-First Category Navigation Bar -->
+      <div class="category-tabs-container relative w-full mb-5">
+        <div class="category-tabs-scroll flex items-center gap-2 overflow-x-auto pb-2 pt-1 px-0.5 scrollbar-none">
+          <button data-cat="all" onclick="filterByCategory('all')" class="cat-filter-btn active">
+            <span>All Gear</span>
+          </button>
+          <button data-cat="tents" onclick="filterByCategory('tents')" class="cat-filter-btn">
+            <span>Tents & Shelters</span>
+          </button>
+          <button data-cat="backpack" onclick="filterByCategory('backpack')" class="cat-filter-btn">
+            <span>Bags & Packs</span>
+          </button>
+          <button data-cat="jacket" onclick="filterByCategory('jacket')" class="cat-filter-btn">
+            <span>Jackets & Outerwear</span>
+          </button>
+          <button data-cat="boots" onclick="filterByCategory('boots')" class="cat-filter-btn">
+            <span>Trail Footwear</span>
+          </button>
+          <button data-cat="sleeping bag" onclick="filterByCategory('sleeping bag')" class="cat-filter-btn">
+            <span>Sleeping Gear</span>
+          </button>
+          <button data-cat="headlamp" onclick="filterByCategory('headlamp')" class="cat-filter-btn">
+            <span>Lighting & Tech</span>
+          </button>
+          <button data-cat="hoodies" onclick="filterByCategory('hoodies')" class="cat-filter-btn is-special">
+            <span>ðŸ”¥ Hoodies & Shirts</span>
+            <span class="runway-tag">3D Runway</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TRY THE LOOK â€” 3D RUNWAY OUTFIT CAROUSEL FOR HOODIES & SHIRTS -->
+      <div id="try-the-look-runway-container" class="rounded-3xl border border-slate-200/90 shadow-xl bg-white overflow-hidden my-6">
+        <!-- Showcase Header Bar -->
+        <div class="px-6 py-4 bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-400 border border-orange-500/30 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>
+            </span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-mono tracking-widest text-orange-400 font-bold uppercase">Expedition Apparel Runway</span>
+                <span class="text-[10px] bg-white/10 text-slate-300 px-2 py-0.5 rounded-full font-mono">3D Interactive Ring</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-black text-white tracking-tight">Try the Look. â€” Streetwear, Hoodies & Layering</h3>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <a href="runway.html" target="_blank" rel="noopener noreferrer" class="we-btn we-btn-primary inline-flex items-center gap-2 text-xs py-2 px-3.5 bg-orange-500 hover:bg-orange-600 text-white border-0 rounded-xl font-bold shadow-md shadow-orange-500/20">
+              <span>Full Runway View</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Embedded Interactive Runway Section Frame -->
+        <div class="relative w-full h-[650px] sm:h-[680px] lg:h-[800px] bg-white">
+          <iframe src="runway.html" title="Try the Look â€” 3D Runway" class="w-full h-full border-0 select-none" loading="eager"></iframe>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="mobile-slider-track grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Mobile Products Slider Navigation (Hidden on Desktop) -->
+      <div id="products-slider-nav" class="mobile-slider-nav md:hidden">
+        <button type="button" id="products-slider-prev" class="w-9 h-9 we-btn-icon" aria-label="Previous Product">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="flex items-center gap-2">
+          <span id="products-slider-counter" class="mobile-slider-counter">1 / 8</span>
+          <span class="text-[10px] text-slate-500 font-extrabold uppercase tracking-wider">Swipe to Browse</span>
+        </div>
+        <button type="button" id="products-slider-next" class="w-9 h-9 we-btn-icon" aria-label="Next Product">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Products Load More / Expand Controls (Senior UX Curation - Equal Width on Mobile) -->
+      <div id="products-pagination-container" class="pt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-sm sm:max-w-none mx-auto">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- AUTHENTIC BRAND PARTNERS - INFINITE CAROUSEL MARQUEE -->
+  <section id="brands-section" class="relative z-20 py-16 bg-slate-50 border-b border-slate-200/80 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mb-8 text-center space-y-2">
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">World-Leading Technical Brands</h2>
+      <p class="text-sm text-slate-600 max-w-2xl mx-auto">
+        Wild Earth is an authorized premium Australian retailer for Patagonia, Arc'teryx, Sea to Summit, Osprey, Mont, Salomon, and Black Diamond.
+      </p>
+    </div>
+
+    <!-- Infinite Carousel Marquee Track with soft edge gradient masks -->
+    <div class="relative w-full overflow-hidden py-3 select-none group/marquee">
+      <!-- Left fade mask -->
+      <div class="pointer-events-none absolute left-0 top-0 bottom-0 w-24 sm:w-40 z-20 bg-gradient-to-r from-slate-50 via-slate-50/90 to-transparent"></div>
+      
+      <!-- Right fade mask -->
+      <div class="pointer-events-none absolute right-0 top-0 bottom-0 w-24 sm:w-40 z-20 bg-gradient-to-l from-slate-50 via-slate-50/90 to-transparent"></div>
+
+      <!-- Marquee Carousel Container (Rendered by app.js) -->
+      <div id="brands-marquee-container" class="w-full overflow-hidden">
+        <div id="brands-marquee" class="animate-brand-marquee flex items-center gap-6 sm:gap-8 will-change-transform">
+          <!-- Rendered dynamically by renderBrands() in app.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ADVENTURE JOURNAL & TRAIL GUIDES (Articles) -->
+  <section id="articles-section" class="relative z-20 py-20 lg:py-24 px-4 sm:px-6 bg-white border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto space-y-10">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-2">
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Trail Blog & Field Guides</h2>
+        </div>
+        <p class="text-sm text-slate-600 max-w-md">
+          Field-tested tips, Australian trail safety advisories, and gear buying guides written by experienced Wild Earth trek leaders.
+        </p>
+      </div>
+
+      <div id="articles-grid" class="mobile-slider-track grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Mobile Articles Slider Navigation (Hidden on Desktop) -->
+      <div id="articles-slider-nav" class="mobile-slider-nav md:hidden">
+        <button type="button" id="articles-slider-prev" class="w-9 h-9 we-btn-icon" aria-label="Previous Field Guide">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="flex items-center gap-2">
+          <span id="articles-slider-counter" class="mobile-slider-counter">1 / 4</span>
+          <span class="text-[10px] text-slate-500 font-extrabold uppercase tracking-wider">Swipe to Browse</span>
+        </div>
+        <button type="button" id="articles-slider-next" class="w-9 h-9 we-btn-icon" aria-label="Next Field Guide">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- SUSTAINABILITY & B-CORP SPOTLIGHT (Refined Trust Card) -->
+  <section class="relative z-20 py-16 px-4 sm:px-6 bg-slate-50/60 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto">
+      <div class="rounded-3xl p-8 md:p-12 border border-emerald-200/80 bg-emerald-50/70 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+          
+          <div class="space-y-4 lg:col-span-2">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-emerald-950 tracking-tight">Protecting the Places We Play</h2>
+            <p class="text-emerald-900/90 text-sm md:text-base leading-relaxed">
+              Wild Earth is proud to be B Corp Certified. We believe outdoor retail must actively preserve nature. Through our ongoing direct partnership with <strong>Rainforest Rescue</strong>, every purchase helps protect and regenerate threatened ancient lowland rainforest in the Daintree.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2">
+              <span class="inline-flex items-center gap-2 text-xs font-bold text-emerald-800">
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                100% Recyclable FSC Packaging
+              </span>
+              <span class="inline-flex items-center gap-2 text-xs font-bold text-emerald-800">
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Solar Powered Showrooms
+              </span>
+              <span class="inline-flex items-center gap-2 text-xs font-bold text-emerald-800">
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Worn Wear & Gear Repair Initiative
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row lg:flex-col items-center justify-center gap-4">
+            <div class="px-5 py-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-md flex items-center justify-center w-52 h-20 hover:scale-105 transition-transform">
+              <img src="assets/trust/rainforest-rescue.webp" alt="Rainforest Rescue Partner" class="max-h-12 w-auto object-contain" />
+            </div>
+            <div class="px-5 py-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-md flex items-center justify-center w-52 h-20 hover:scale-105 transition-transform">
+              <img src="assets/trust/b-corp.webp" alt="Certified B Corporation" class="max-h-12 w-auto object-contain" />
+            </div>
+            <div class="px-5 py-4 rounded-2xl bg-slate-900 border border-slate-800 shadow-md flex items-center justify-center w-52 h-20 hover:scale-105 transition-transform">
+              <img src="assets/trust/gcb-award.webp" alt="Gold Coast Business Excellence Awards Supreme Winner" class="max-h-11 w-auto object-contain" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- STORE LOCATIONS & CONTACT INFORMATION (Authentic Queensland Flagships) -->
+  <section id="stores-section" class="relative z-20 py-20 lg:py-24 px-4 sm:px-6 bg-slate-50 scroll-mt-20">
+    <div class="max-w-7xl mx-auto space-y-12">
+      
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Queensland Superstores & Support</h2>
+        <p class="text-slate-600 text-sm md:text-base leading-relaxed">
+          Speak with our seasoned bushwalkers and trail specialists. Try on boots on our simulated terrain ramps, test backpack weight loads, or pick up online orders in 2 hours.
+        </p>
+      </div>
+
+      <!-- Store Cards Grid (Burleigh Heads & Skygate Brisbane) -->
+      <div id="stores-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Direct Contact & Inquiry Form Card -->
+      <div class="bg-white rounded-3xl p-8 md:p-10 border border-slate-200/80 shadow-md grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="space-y-4">
+          <h3 class="text-2xl font-black text-slate-900 tracking-tight">Need Expert Gear Advice?</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Unsure which tent suits the Overland Track, or need the right sizing for trail running shoes? Our customer service team is based on the Gold Coast and ready to help.
+          </p>
+          <div class="space-y-2.5 text-xs text-slate-600 pt-2 border-t border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="text-orange-600 font-bold">Email:</span>
+              <a href="mailto:service@wildearth.com.au" class="hover:text-orange-600 font-mono text-slate-800">service@wildearth.com.au</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-orange-600 font-bold">Toll Free:</span>
+              <a href="tel:1800841847" class="hover:text-orange-600 font-mono font-bold text-slate-900">1800 841 847</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-orange-600 font-bold">Response:</span>
+              <span class="text-slate-700">Typically under 2 business hours</span>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name</label>
+            <input type="text" name="name" required placeholder="Alex Rivers" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+            <input type="email" name="email" required placeholder="alex@adventure.com.au" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Inquiry / Destination Details</label>
+            <textarea name="message" rows="3" required placeholder="Ask about tent specifications, boot fittings, Click & Collect pickup, or gear warranties..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button type="submit" class="we-btn we-btn-primary px-8 py-3.5 text-sm font-extrabold tracking-wide">
+              Send Message to Wild Earth Support
+            </button>
+          </div>
+        </form>
+
+      </div>
+
+    </div>
+  </section>
+
+
+
+  <!-- NEWSLETTER SIGNUP -->
+  <section class="relative z-20 py-14 px-4 sm:px-6 bg-gradient-to-r from-orange-600 to-orange-700 text-white">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-1 text-center md:text-left">
+        <h3 class="text-2xl md:text-3xl font-black text-white tracking-tight">Join the Wild Earth Adventure Club</h3>
+        <p class="text-orange-100 text-sm">Sign up to get a <strong>$10 voucher</strong> on your next order, member sales, and trail packing lists.</p>
+      </div>
+      <form id="newsletter-form" class="flex flex-col sm:flex-row w-full md:w-auto max-w-md gap-2.5">
+        <input type="email" required placeholder="Enter your email address..." class="flex-1 w-full px-4 py-3 rounded-full bg-white/20 border-2 border-white/60 text-white placeholder-orange-100 text-sm focus:outline-none focus:ring-2 focus:ring-white focus:bg-white/30" />
+        <button type="submit" class="we-btn we-btn-inverted w-full sm:w-auto px-7 py-3 text-sm font-extrabold justify-center text-center">
+          Subscribe
+        </button>
+      </form>
+    </div>
+  </section>
+
+
+
+  <!-- DOODLE CREW FOOTER (Wild Earth Australia Sketchbook Presentation) -->
+  <div id="footer-container" class="relative z-20">
+    <!-- Rendered dynamically by initDoodleCrewFooter in doodle-crew-footer.js -->
+  </div>
+
+  <!-- SLIDE-OVER MOBILE NAVIGATION DRAWER -->
+  <div id="mobile-nav-backdrop" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="mobile-nav-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-full max-w-xs sm:max-w-sm bg-white border-r border-slate-200 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col text-slate-900">
+    <!-- Drawer Header -->
+    <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
+      <div class="flex items-center gap-2">
+        <img src="https://www.wildearth.com.au/assets/website_logo.png?1768454032" alt="Wild Earth" class="h-7 w-auto object-contain" />
+      </div>
+      <button id="close-mobile-nav-btn" class="w-8 h-8 we-btn-icon" aria-label="Close navigation menu">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Quick Support Band -->
+    <div class="px-4 py-3 bg-orange-50 border-b border-orange-100 flex items-center justify-between text-xs">
+      <a href="tel:1800841847" class="flex items-center gap-2 font-bold text-orange-700 hover:underline">
+        <svg class="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        <span>Toll Free: 1800 841 847</span>
+      </a>
+      <span class="text-[11px] text-orange-600 font-semibold">QLD Gear Experts</span>
+    </div>
+
+    <!-- Navigation Links List - Interactive Accordion Menu -->
+    <div class="flex-1 overflow-y-auto p-3 space-y-1 text-sm">
+      <div class="pb-2 space-y-1">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold px-2 py-1 flex items-center justify-between">
+          <span>Shop Departments</span>
+          <span class="text-orange-600 font-bold">Tap to Explore</span>
+        </div>
+
+        <!-- 0. New Gear Link -->
+        <button onclick="filterByCategory('all'); closeMobileNav();" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 text-left font-bold text-orange-600 transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span>ðŸ”¥</span>
+            <span>New Gear Arrivals</span>
+          </span>
+          <span class="text-xs text-orange-500 font-mono font-black">NEW</span>
+        </button>
+
+        <!-- 1. Camp & Hike Accordion -->
+        <div class="mobile-drawer-acc-group">
+          <button type="button" class="drawer-acc-btn" data-acc-toggle="acc-camp">
+            <span class="flex items-center gap-2.5">
+              <span>â›º</span>
+              <span>Camp & Hike</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">180+</span>
+              <svg class="drawer-acc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </button>
+          <div id="acc-camp" class="drawer-acc-panel">
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Tents & Shelters</div>
+              <a href="#products-section" onclick="filterByCategory('tents'); closeMobileNav();" class="drawer-sub-link">Hiking & Ultralight Tents</a>
+              <a href="#products-section" onclick="filterByKeyword('2 Person Tent'); closeMobileNav();" class="drawer-sub-link">1 & 2 Person Tents</a>
+              <a href="#products-section" onclick="filterByKeyword('Swag'); closeMobileNav();" class="drawer-sub-link">Touring Swags & Canvas</a>
+              <a href="#products-section" onclick="filterByKeyword('Tarp'); closeMobileNav();" class="drawer-sub-link">Tarps, Shelters & Bivys</a>
+              <a href="#products-section" onclick="filterByKeyword('Tent Pegs'); closeMobileNav();" class="drawer-sub-link">Footprints, Poles & Pegs</a>
+            </div>
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Sleeping Gear</div>
+              <a href="#products-section" onclick="filterByCategory('sleeping bag'); closeMobileNav();" class="drawer-sub-link">Down Sleeping Bags</a>
+              <a href="#products-section" onclick="filterByKeyword('Synthetic Sleeping Bag'); closeMobileNav();" class="drawer-sub-link">Synthetic Sleeping Bags</a>
+              <a href="#products-section" onclick="filterByKeyword('Sleeping Mat'); closeMobileNav();" class="drawer-sub-link">Insulated Sleeping Mats</a>
+              <a href="#products-section" onclick="filterByKeyword('Pillow'); closeMobileNav();" class="drawer-sub-link">Ultralight Pillows & Blankets</a>
+            </div>
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Kitchen & Living</div>
+              <a href="#products-section" onclick="filterByKeyword('Stove'); closeMobileNav();" class="drawer-sub-link">Hiking Stoves & Burners</a>
+              <a href="#products-section" onclick="filterByKeyword('Cookware'); closeMobileNav();" class="drawer-sub-link">Camp Cooksets & Pans</a>
+              <a href="#products-section" onclick="filterByKeyword('Water Filter'); closeMobileNav();" class="drawer-sub-link">Water Filters & Purifiers</a>
+              <a href="#products-section" onclick="filterByKeyword('Chair'); closeMobileNav();" class="drawer-sub-link">Compact Camp Chairs & Tables</a>
+            </div>
+            <button onclick="filterByCategory('tents'); closeMobileNav();" class="w-full text-center text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 py-2 rounded-lg mt-1 transition-colors">
+              Shop All Camp & Hike â†’
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Footwear & Trail Accordion -->
+        <div class="mobile-drawer-acc-group">
+          <button type="button" class="drawer-acc-btn" data-acc-toggle="acc-footwear">
+            <span class="flex items-center gap-2.5">
+              <span>ðŸ¥¾</span>
+              <span>Trail Footwear</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">190+</span>
+              <svg class="drawer-acc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </button>
+          <div id="acc-footwear" class="drawer-acc-panel">
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Hiking Boots & Shoes</div>
+              <a href="#products-section" onclick="filterByCategory('boots'); closeMobileNav();" class="drawer-sub-link">Men's Hiking Boots</a>
+              <a href="#products-section" onclick="filterByCategory('boots'); closeMobileNav();" class="drawer-sub-link">Women's Hiking Boots</a>
+              <a href="#products-section" onclick="filterByKeyword('Lightweight Shoes'); closeMobileNav();" class="drawer-sub-link">Lightweight Trail Walking Shoes</a>
+              <a href="#products-section" onclick="filterByKeyword('Gore-Tex'); closeMobileNav();" class="drawer-sub-link">Waterproof GORE-TEX Boots</a>
+              <a href="#products-section" onclick="filterByKeyword('Leather Boots'); closeMobileNav();" class="drawer-sub-link">Full-Grain Leather Boots</a>
+            </div>
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Trail Running & Specialists</div>
+              <a href="#products-section" onclick="filterByKeyword('Trail Running'); closeMobileNav();" class="drawer-sub-link">Trail Running Shoes</a>
+              <a href="#products-section" onclick="filterByKeyword('Climbing Shoes'); closeMobileNav();" class="drawer-sub-link">Rock Climbing & Bouldering Shoes</a>
+              <a href="#products-section" onclick="filterByKeyword('Approach Shoes'); closeMobileNav();" class="drawer-sub-link">Technical Approach Shoes</a>
+              <a href="#products-section" onclick="filterByKeyword('Sandals'); closeMobileNav();" class="drawer-sub-link">Recovery Slides & Sandals</a>
+            </div>
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Socks & Foot Care</div>
+              <a href="#products-section" onclick="filterByKeyword('Merino Socks'); closeMobileNav();" class="drawer-sub-link">Merino Wool Hiking Socks</a>
+              <a href="#products-section" onclick="filterByKeyword('Anti-Blister'); closeMobileNav();" class="drawer-sub-link">Anti-Blister Double Layer Socks</a>
+              <a href="#products-section" onclick="filterByKeyword('Gaiters'); closeMobileNav();" class="drawer-sub-link">Hiking & Snake Gaiters</a>
+            </div>
+            <button onclick="filterByCategory('boots'); closeMobileNav();" class="w-full text-center text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 py-2 rounded-lg mt-1 transition-colors">
+              Shop All Trail Footwear â†’
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Clothing & Outerwear Accordion -->
+        <div class="mobile-drawer-acc-group">
+          <button type="button" class="drawer-acc-btn" data-acc-toggle="acc-clothing">
+            <span class="flex items-center gap-2.5">
+              <span>ðŸ§¥</span>
+              <span>Clothing & Shells</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">320+</span>
+              <svg class="drawer-acc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </button>
+          <div id="acc-clothing" class="drawer-acc-panel">
+            <!-- 3D Runway Featured Link -->
+            <div class="p-2 mb-2 rounded-xl bg-orange-50 border border-orange-200">
+              <a href="#try-the-look-runway-container" onclick="closeMobileNav();" class="flex items-center justify-between text-xs font-extrabold text-orange-950">
+                <span class="flex items-center gap-1.5">
+                  <span class="text-[9px] bg-orange-600 text-white px-1.5 py-0.5 rounded font-mono">3D</span>
+                  <span>Try the Look: Runway</span>
+                </span>
+                <span class="text-orange-600">Open â†’</span>
+              </a>
+            </div>
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Jackets & Shells</div>
+              <a href="#products-section" onclick="filterByCategory('jacket'); closeMobileNav();" class="drawer-sub-link">Waterproof 3L GORE-TEX Shells</a>
+              <a href="#products-section" onclick="filterByKeyword('Packable Rain Jacket'); closeMobileNav();" class="drawer-sub-link">Ultralight Packable Rain Shells</a>
+              <a href="#products-section" onclick="filterByKeyword('Down Jacket'); closeMobileNav();" class="drawer-sub-link">Down & Puffer Jackets</a>
+              <a href="#products-section" onclick="filterByKeyword('Windbreaker'); closeMobileNav();" class="drawer-sub-link">Windbreaker Shells</a>
+            </div>
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Tops & Baselayers</div>
+              <a href="#products-section" onclick="filterByKeyword('Merino Baselayer'); closeMobileNav();" class="drawer-sub-link">Merino Wool 200/260 Baselayers</a>
+              <a href="#products-section" onclick="filterByKeyword('Sun Hoodie'); closeMobileNav();" class="drawer-sub-link">Sun Protection Hoodies (UPF 50+)</a>
+              <a href="#products-section" onclick="filterByKeyword('Trail Shirt'); closeMobileNav();" class="drawer-sub-link">Technical Trail Shirts</a>
+              <a href="#products-section" onclick="filterByCategory('hoodies'); closeMobileNav();" class="drawer-sub-link">Technical Fleece & Hoodies</a>
+            </div>
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Pants & Accessories</div>
+              <a href="#products-section" onclick="filterByKeyword('Hiking Pants'); closeMobileNav();" class="drawer-sub-link">Technical Stretch Hiking Pants</a>
+              <a href="#products-section" onclick="filterByKeyword('Convertible Pants'); closeMobileNav();" class="drawer-sub-link">Zip-Off Convertible Cargo Pants</a>
+              <a href="#products-section" onclick="filterByKeyword('Sun Hat'); closeMobileNav();" class="drawer-sub-link">Wide-Brim Sun Hats & Caps</a>
+              <a href="#products-section" onclick="filterByKeyword('Gloves'); closeMobileNav();" class="drawer-sub-link">Waterproof GORE-TEX Gloves</a>
+            </div>
+            <button onclick="filterByCategory('jacket'); closeMobileNav();" class="w-full text-center text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 py-2 rounded-lg mt-1 transition-colors">
+              Shop All Outerwear â†’
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Bags & Packs Accordion -->
+        <div class="mobile-drawer-acc-group">
+          <button type="button" class="drawer-acc-btn" data-acc-toggle="acc-packs">
+            <span class="flex items-center gap-2.5">
+              <span>ðŸŽ’</span>
+              <span>Bags & Packs</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">240+</span>
+              <svg class="drawer-acc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </button>
+          <div id="acc-packs" class="drawer-acc-panel">
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Hiking & Travel Packs</div>
+              <a href="#products-section" onclick="filterByCategory('backpack'); closeMobileNav();" class="drawer-sub-link">Multi-Day Packs (50L - 75L)</a>
+              <a href="#products-section" onclick="filterByKeyword('Daypack'); closeMobileNav();" class="drawer-sub-link">Day Hiking Backpacks (20L - 35L)</a>
+              <a href="#products-section" onclick="filterByKeyword('Travel Backpack'); closeMobileNav();" class="drawer-sub-link">Travel Backpacks & Duffels</a>
+              <a href="#products-section" onclick="filterByKeyword('Running Vest'); closeMobileNav();" class="drawer-sub-link">Trail Running Hydration Vests</a>
+              <a href="#products-section" onclick="filterByKeyword('Dry Compression'); closeMobileNav();" class="drawer-sub-link">Ultra-Sil Dry Compression Sacks</a>
+              <a href="#products-section" onclick="filterByKeyword('Rain Cover'); closeMobileNav();" class="drawer-sub-link">Pack Rain Covers</a>
+            </div>
+            <button onclick="filterByCategory('backpack'); closeMobileNav();" class="w-full text-center text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 py-2 rounded-lg mt-1 transition-colors">
+              Shop All Bags & Packs â†’
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. Lighting & Tech Accordion -->
+        <div class="mobile-drawer-acc-group">
+          <button type="button" class="drawer-acc-btn" data-acc-toggle="acc-lighting">
+            <span class="flex items-center gap-2.5">
+              <span>ðŸ”¦</span>
+              <span>Lighting & Tech</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">110+</span>
+              <svg class="drawer-acc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </button>
+          <div id="acc-lighting" class="drawer-acc-panel">
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Lighting & Electronics</div>
+              <a href="#products-section" onclick="filterByCategory('headlamp'); closeMobileNav();" class="drawer-sub-link">USB-C Rechargeable Headlamps</a>
+              <a href="#products-section" onclick="filterByKeyword('Lantern'); closeMobileNav();" class="drawer-sub-link">LED Camping Lanterns</a>
+              <a href="#products-section" onclick="filterByKeyword('Power Bank'); closeMobileNav();" class="drawer-sub-link">Rugged Outdoor Power Banks</a>
+              <a href="#products-section" onclick="filterByKeyword('Solar Panel'); closeMobileNav();" class="drawer-sub-link">Folding Solar Panels</a>
+              <a href="#products-section" onclick="filterByKeyword('PLB'); closeMobileNav();" class="drawer-sub-link">Personal Locator Beacons (PLBs)</a>
+              <a href="#products-section" onclick="filterByKeyword('inReach'); closeMobileNav();" class="drawer-sub-link">Garmin inReach Satellite SOS</a>
+            </div>
+            <button onclick="filterByCategory('headlamp'); closeMobileNav();" class="w-full text-center text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 py-2 rounded-lg mt-1 transition-colors">
+              Shop All Lighting & Tech â†’
+            </button>
+          </div>
+        </div>
+
+        <!-- 6. Climbing & Snow Accordion -->
+        <div class="mobile-drawer-acc-group">
+          <button type="button" class="drawer-acc-btn" data-acc-toggle="acc-climbing">
+            <span class="flex items-center gap-2.5">
+              <span>ðŸ§—</span>
+              <span>Climbing & Snow</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">80+</span>
+              <svg class="drawer-acc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </button>
+          <div id="acc-climbing" class="drawer-acc-panel">
+            <div class="drawer-sub-group">
+              <div class="drawer-sub-heading">Climbing & Alpine</div>
+              <a href="#products-section" onclick="filterByKeyword('Harness'); closeMobileNav();" class="drawer-sub-link">Climbing Harnesses</a>
+              <a href="#products-section" onclick="filterByKeyword('Carabiner'); closeMobileNav();" class="drawer-sub-link">Carabiners & Quickdraws</a>
+              <a href="#products-section" onclick="filterByKeyword('Belay'); closeMobileNav();" class="drawer-sub-link">Belay Devices & Ropes</a>
+              <a href="#products-section" onclick="filterByKeyword('Climbing Helmet'); closeMobileNav();" class="drawer-sub-link">EPP Climbing Helmets</a>
+              <a href="#products-section" onclick="filterByKeyword('Crash Pad'); closeMobileNav();" class="drawer-sub-link">Bouldering Crash Pads & Chalk</a>
+              <a href="#products-section" onclick="filterByKeyword('Snowshoes'); closeMobileNav();" class="drawer-sub-link">Snowshoes, Axes & Crampons</a>
+            </div>
+            <button onclick="filterByKeyword('Climbing'); closeMobileNav();" class="w-full text-center text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 py-2 rounded-lg mt-1 transition-colors">
+              Shop All Climbing & Snow â†’
+            </button>
+          </div>
+        </div>
+
+        <!-- 7. Brands Accordion -->
+        <div class="mobile-drawer-acc-group">
+          <button type="button" class="drawer-acc-btn" data-acc-toggle="acc-brands">
+            <span class="flex items-center gap-2.5">
+              <span>ðŸ·ï¸</span>
+              <span>Leading Brands</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="text-[10px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">130+</span>
+              <svg class="drawer-acc-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </button>
+          <div id="acc-brands" class="drawer-acc-panel">
+            <div class="grid grid-cols-2 gap-1.5 text-xs py-1">
+              <button type="button" onclick="filterByBrand('Arc\'teryx'); closeMobileNav();" class="text-left py-1 text-slate-700 hover:text-orange-600 font-semibold">Arc'teryx</button>
+              <button type="button" onclick="filterByBrand('Patagonia'); closeMobileNav();" class="text-left py-1 text-slate-700 hover:text-orange-600 font-semibold">Patagonia</button>
+              <button type="button" onclick="filterByBrand('The North Face'); closeMobileNav();" class="text-left py-1 text-slate-700 hover:text-orange-600 font-semibold">The North Face</button>
+              <button type="button" onclick="filterByBrand('Mont'); closeMobileNav();" class="text-left py-1 text-slate-700 hover:text-orange-600 font-semibold">Mont (AU)</button>
+              <button type="button" onclick="filterByBrand('Osprey'); closeMobileNav();" class="text-left py-1 text-slate-700 hover:text-orange-600 font-semibold">Osprey Packs</button>
+              <button type="button" onclick="filterByBrand('Sea to Summit'); closeMobileNav();" class="text-left py-1 text-slate-700 hover:text-orange-600 font-semibold">Sea to Summit</button>
+              <button type="button" onclick="filterByBrand('Salomon'); closeMobileNav();" class="text-left py-1 text-slate-700 hover:text-orange-600 font-semibold">Salomon</button>
+              <button type="button" onclick="filterByBrand('Nemo'); closeMobileNav();" class="text-left py-1 text-slate-700 hover:text-orange-600 font-semibold">Nemo Equipment</button>
+              <button type="button" onclick="filterByBrand('Black Diamond'); closeMobileNav();" class="text-left py-1 text-slate-700 hover:text-orange-600 font-semibold">Black Diamond</button>
+              <button type="button" onclick="filterByBrand('MSR'); closeMobileNav();" class="text-left py-1 text-slate-700 hover:text-orange-600 font-semibold">MSR Stoves</button>
+            </div>
+            <a href="#brands-section" onclick="closeMobileNav();" class="w-full block text-center text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 py-2 rounded-lg mt-2 transition-colors">
+              Explore All 130+ Brands â†’
+            </a>
+          </div>
+        </div>
+
+        <!-- 8. Clearance Accordion -->
+        <div class="mobile-drawer-acc-group">
+          <button type="button" class="drawer-acc-btn bg-red-50 text-red-700" data-acc-toggle="acc-clearance">
+            <span class="flex items-center gap-2.5">
+              <span>ðŸš¨</span>
+              <span class="font-extrabold text-red-600">Clearance Deals</span>
+            </span>
+            <span class="flex items-center gap-2">
+              <span class="text-[10px] font-extrabold text-white bg-red-600 px-1.5 py-0.5 rounded">-60%</span>
+              <svg class="drawer-acc-chevron text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </span>
+          </button>
+          <div id="acc-clearance" class="drawer-acc-panel border-l-2 border-red-300">
+            <div class="drawer-sub-group">
+              <a href="#products-section" onclick="filterByCategory('boots'); closeMobileNav();" class="drawer-sub-link text-red-700 font-bold">Past Season Hiking Boots (-40%)</a>
+              <a href="#products-section" onclick="filterByCategory('tents'); closeMobileNav();" class="drawer-sub-link text-red-700 font-bold">Tents & Camping Specials (-30%)</a>
+              <a href="#products-section" onclick="filterByCategory('jacket'); closeMobileNav();" class="drawer-sub-link text-red-700 font-bold">Rain Jackets & Down Puffers (-50%)</a>
+              <a href="#products-section" onclick="filterByCategory('backpack'); closeMobileNav();" class="drawer-sub-link text-red-700 font-bold">Discontinued Osprey Packs (-35%)</a>
+            </div>
+            <button onclick="filterByCategory('all'); closeMobileNav();" class="w-full text-center text-xs font-bold text-white bg-red-600 hover:bg-red-700 py-2 rounded-lg mt-1 transition-colors shadow-sm">
+              Shop All Factory Clearance â†’
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Static Quick Navigation Links -->
+      <div class="pt-3 pb-2 space-y-1 border-t border-slate-100">
+        <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold px-2 py-1">Guides & Locations</div>
+        <a href="#articles-section" onclick="closeMobileNav();" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-slate-800 transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span>ðŸ“–</span>
+            <span>Field Guides & Trail Blog</span>
+          </span>
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#stores-section" onclick="closeMobileNav();" class="flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 font-semibold text-slate-800 transition-colors">
+          <span class="flex items-center gap-2.5">
+            <span>ðŸ“</span>
+            <span>Burleigh & Brisbane Superstores</span>
+          </span>
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-2">
+      <div class="flex items-center gap-2 text-xs text-emerald-700 font-semibold">
+        <svg class="w-4 h-4 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span>Free Shipping over $99 Australia-Wide</span>
+      </div>
+      <div class="flex items-center gap-2 text-xs text-slate-500">
+        <img src="https://www.wildearth.com.au/assets/images/b-corp-logo.png" alt="B Corp" class="h-5 w-auto object-contain opacity-80" />
+        <span>Certified B-Corp Social Enterprise</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 3D QUICK VIEW TURNTABLE MODAL -->
+  <div id="quick-view-modal" class="hidden fixed inset-0 z-50 items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-4xl w-full border border-slate-200 overflow-hidden shadow-2xl relative max-h-[92vh] sm:max-h-[90vh] flex flex-col md:flex-row text-slate-900">
+      <!-- Close Button -->
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 z-20 w-8 h-8 we-btn-icon" aria-label="Close modal">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- 3D Canvas Viewport -->
+      <div class="w-full md:w-1/2 bg-slate-100 relative flex items-center justify-center h-[200px] sm:h-[280px] md:h-auto md:min-h-full border-b md:border-b-0 md:border-r border-slate-200 flex-shrink-0">
+        <canvas id="quick-view-3d-canvas" class="w-full h-full"></canvas>
+        <div class="absolute bottom-3 inset-x-3 flex items-center justify-between text-[11px] font-mono text-slate-500 px-3 py-1.5 rounded-lg bg-white/80 border border-slate-200 pointer-events-none shadow-sm">
+          <span>DRAG TO ROTATE 360&deg;</span>
+          <span class="text-orange-600 font-bold">3D REAL-TIME</span>
+        </div>
+      </div>
+
+      <!-- Product Information Panel -->
+      <div class="w-full md:w-1/2 flex flex-col justify-between overflow-hidden">
+        <div class="p-5 sm:p-6 md:p-8 flex-1 overflow-y-auto space-y-4">
+          <div class="space-y-2">
+            <div class="text-xs uppercase font-extrabold text-orange-600 tracking-wider" id="qv-brand">Brand</div>
+            <h3 class="text-xl md:text-2xl font-black text-slate-900 leading-tight" id="qv-title">Product Name</h3>
+            <div class="flex items-center gap-3 pt-1">
+              <span class="text-2xl font-black text-slate-900" id="qv-price">$0.00</span>
+              <span class="text-xs text-slate-400 line-through" id="qv-rrp"></span>
+            </div>
+            <div class="text-xs text-amber-500 font-semibold" id="qv-rating">â˜…â˜…â˜…â˜…â˜… (12 Reviews)</div>
+            <div class="text-xs text-slate-600 leading-relaxed pt-2 border-t border-slate-100" id="qv-desc">
+              Product description
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-6 md:p-8 pt-3 sm:pt-4 border-t border-slate-100 bg-slate-50/60 space-y-3 flex-shrink-0">
+          <div class="flex items-center gap-2 text-xs text-emerald-600 font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            In Stock at Burleigh Heads & Ready for Fast Australia Shipping
+          </div>
+
+          <button onclick="addToCart(state.quickViewProduct ? (state.quickViewProduct.id || state.quickViewProduct.sku) : ''); closeQuickView();" class="w-full py-3.5 we-btn we-btn-primary text-sm font-extrabold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            Add to Adventure Pack
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+  <div id="cart-backdrop" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col text-slate-900">
+    <!-- Header -->
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <h3 class="text-base font-bold text-slate-900 uppercase tracking-wider">Your Adventure Pack</h3>
+      </div>
+      <button id="close-cart-btn" class="w-8 h-8 we-btn-icon" aria-label="Close cart drawer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="p-4 bg-slate-50 border-b border-slate-200 space-y-1.5">
+      <div id="cart-free-shipping-text" class="text-xs text-slate-600">
+        Free Australia-Wide Shipping Progress:
+      </div>
+      <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+        <div id="cart-free-shipping-bar" class="h-1.5 rounded-full bg-orange-500 w-0 transition-all duration-300"></div>
+      </div>
+    </div>
+
+    <!-- Items List -->
+    <div id="cart-items-list" class="flex-1 overflow-y-auto p-5 divide-y divide-slate-100 space-y-3">
+      <!-- Rendered dynamically by app.js -->
+    </div>
+
+    <!-- Cart Footer & Checkout -->
+    <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-4">
+      <div class="space-y-1.5 text-xs text-slate-600">
+        <div class="flex justify-between text-sm font-bold text-slate-900">
+          <span>Estimated Subtotal (AUD):</span>
+          <span id="cart-subtotal" class="text-orange-600 font-black">$0.00</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Standard Delivery:</span>
+          <span class="text-emerald-600 font-semibold">FREE over $99</span>
+        </div>
+        <div class="flex justify-between">
+          <span>GST Included:</span>
+          <span>10% AU Tax Included</span>
+        </div>
+      </div>
+
+      <button id="cart-checkout-btn" class="w-full py-3.5 we-btn we-btn-primary text-sm font-black tracking-wide">
+        <span>Proceed to Secure Checkout</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </button>
+
+      <div class="flex items-center justify-center gap-3 pt-1">
+        <img src="https://www.wildearth.com.au/assets/images/footer/payment-options.webp" alt="Payment" class="h-5 w-auto object-contain opacity-80" />
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main JavaScript Application Module -->
+  <script type="module" src="app.js?v=20261123_01"></script>
+</body>
+</html>
+

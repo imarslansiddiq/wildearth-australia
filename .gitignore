@@ -1,0 +1,16 @@
+# Ignore temporary debug scripts and local test snapshots
+*.ps1
+snap_*.html
+test_*.html
+raw_*.html
+*.log
+*.tmp
+temp_*.json
+screenshot_*.png
+brands_cropped.png
+brand_marquee_exact.png
+
+# Node / OS
+node_modules/
+.DS_Store
+Thumbs.db

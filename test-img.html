@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { background: #f8fafc; margin: 40px; font-family: sans-serif; }
+    .box { width: 300px; height: 350px; background: white; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; }
+    img { max-width: 90%; max-height: 90%; }
+  </style>
+</head>
+<body>
+  <h1>Test Image Direct</h1>
+  <div class="box">
+    <img id="img1" src="https://cdn.21st.dev/assets/mirror/72/7208c811f54e123dd7b1a5c1c3926f43ca832f6c4c20c45de10671ffd544409d.webp" alt="test" />
+  </div>
+  <div id="status">Loading...</div>
+  <script>
+    const img = document.getElementById('img1');
+    img.onload = () => { document.getElementById('status').innerText = 'LOADED: ' + img.naturalWidth + 'x' + img.naturalHeight; };
+    img.onerror = (e) => { document.getElementById('status').innerText = 'ERROR LOADING IMAGE'; };
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0;">
+<iframe id="f" src="http://localhost:8080/index.html" style="width:1400px;height:900px;border:none;"></iframe>
+<script>
+const f = document.getElementById('f');
+f.onload = () => {
+    setTimeout(() => {
+        f.contentWindow.scrollTo(0, 700);
+    }, 400);
+};
+</script>
+</body>
+</html>
