@@ -832,23 +832,24 @@ html.lenis, html.lenis body {
   .mobile-slider-item .category-image-stage {
     position: relative !important;
     width: 100% !important;
-    height: 240px !important;
-    aspect-ratio: auto !important;
+    height: auto !important;
+    aspect-ratio: 285 / 402 !important;
     border-radius: 16px !important;
     overflow: hidden !important;
     background-color: #FFFFFF !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    padding: 8px !important;
+    padding: 0 !important;
   }
   .mobile-slider-item .category-image-stage img {
     max-width: 100% !important;
     max-height: 100% !important;
-    width: auto !important;
-    height: auto !important;
+    width: 100% !important;
+    height: 100% !important;
     object-fit: contain !important;
     object-position: center !important;
+    display: block !important;
   }
 
   /* Mobile Slider Navigation Bar */
@@ -905,7 +906,17 @@ html.lenis, html.lenis body {
   }
   .mobile-slider-item .category-image-stage {
     height: auto !important;
-    aspect-ratio: 4 / 3 !important;
+    aspect-ratio: 285 / 402 !important;
+    padding: 0 !important;
+  }
+  .mobile-slider-item .category-image-stage img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block !important;
   }
 }
 
@@ -2293,6 +2304,6 @@ html.lenis, html.lenis body {
 
 @media (max-width: 640px) {
   .bf-aspect-tile {
-    aspect-ratio: 16 / 11;
+    aspect-ratio: 6 / 5;
   }
 }

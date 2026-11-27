@@ -457,12 +457,12 @@ function renderCategories() {
     <div class="mobile-slider-item group cursor-pointer flex flex-col h-full" onclick="filterByCategory('${cat.filterKey}')">
       <div class="bg-white rounded-2xl p-3 border border-slate-200/80 hover:border-orange-500/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full">
         
-        <!-- Category Banner Image Container -->
-        <div class="category-image-stage relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-50 flex items-center justify-center mb-3">
+        <!-- Category Banner Image Container (Exact 285x402 portrait ratio, 100% uncut) -->
+        <div class="category-image-stage relative w-full aspect-[285/402] rounded-xl overflow-hidden bg-white flex items-center justify-center mb-3">
           <img 
             src="${cat.image}" 
             alt="${cat.name}" 
-            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500" 
+            class="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500" 
             loading="lazy" 
           />
           <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/95 backdrop-blur text-slate-800 text-[11px] font-bold border border-slate-200/60 shadow-sm">
@@ -828,7 +828,7 @@ function renderArticles() {
   container.innerHTML = ARTICLES.map(art => `
     <div class="mobile-slider-item flex flex-col h-full">
       <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-orange-500/40 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group cursor-pointer h-full">
-        <div class="aspect-[16/10] w-full overflow-hidden bg-slate-100 relative">
+        <div class="aspect-square w-full overflow-hidden bg-slate-100 relative">
           <img 
             src="${art.image}" 
             alt="${art.title}" 
