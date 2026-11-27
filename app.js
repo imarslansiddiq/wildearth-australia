@@ -455,7 +455,7 @@ function renderCategories() {
 
   container.innerHTML = CATEGORIES.map(cat => `
     <div class="mobile-slider-item group cursor-pointer flex flex-col h-full" onclick="filterByCategory('${cat.filterKey}')">
-      <div class="bg-white rounded-2xl p-3 border border-slate-200/80 hover:border-orange-500/50 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full">
+      <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col h-full">
         
         <!-- Category Banner Image Container (Exact 285x402 portrait ratio, 100% uncut) -->
         <div class="category-image-stage relative w-full aspect-[285/402] rounded-xl overflow-hidden bg-white flex items-center justify-center mb-3">
@@ -558,7 +558,7 @@ function renderProducts() {
     const discount = p.msrp > p.price ? Math.round(((p.msrp - p.price) / p.msrp) * 100) : 0;
     return `
       <div class="mobile-slider-item group flex flex-col h-full">
-        <div class="bg-white rounded-2xl overflow-hidden flex flex-col flex-1 border border-slate-200/80 hover:border-orange-500/50 shadow-sm hover:shadow-lg transition-all p-4 h-full">
+        <div class="bg-white rounded-2xl overflow-hidden flex flex-col flex-1 border border-slate-200/80 shadow-sm hover:shadow-lg transition-all p-4 h-full">
           
           <!-- Image Stage (Stage for uncut cutout product images) -->
           <div class="card-image-stage relative w-full aspect-square rounded-xl bg-slate-50 overflow-hidden flex items-center justify-center mb-3">
@@ -778,7 +778,7 @@ function renderBrands() {
 
   const renderCard = (brand) => `
     <div 
-      class="flex-shrink-0 group/brand flex items-center justify-center px-6 py-4 h-20 w-48 sm:w-52 rounded-2xl bg-white border border-slate-200/90 hover:border-orange-500/60 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer hover:scale-105"
+      class="flex-shrink-0 group/brand flex items-center justify-center px-6 py-4 h-20 w-48 sm:w-52 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer hover:scale-105"
       data-brand="${brand.name.replace(/"/g, '&quot;')}"
       onclick="filterByBrand(this.getAttribute('data-brand'))"
       title="Filter gear: ${brand.name}"
@@ -827,7 +827,7 @@ function renderArticles() {
 
   container.innerHTML = ARTICLES.map(art => `
     <div class="mobile-slider-item flex flex-col h-full">
-      <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:border-orange-500/40 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group cursor-pointer h-full">
+      <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group cursor-pointer h-full">
         <div class="aspect-square w-full overflow-hidden bg-slate-100 relative">
           <img 
             src="${art.image}" 
@@ -872,7 +872,7 @@ function renderStores() {
   if (!container) return;
 
   container.innerHTML = STORES.map(store => `
-    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 hover:border-orange-500/50 shadow-sm hover:shadow-md transition-all space-y-4">
+    <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-md transition-all space-y-4">
       <div class="flex items-start justify-between">
         <div>
           <span class="inline-block px-3 py-1 rounded-full bg-orange-50 text-orange-700 text-xs font-bold uppercase tracking-wider mb-2 border border-orange-200/60">
